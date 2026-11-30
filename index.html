@@ -44,7 +44,7 @@
   .seg{display:flex;background:var(--card2);border-radius:12px;padding:4px;margin-bottom:12px}
   .seg button{flex:1;border:0;background:none;color:var(--muted);padding:10px;border-radius:9px;font-weight:600;cursor:pointer;transition:all .3s}
   .seg button.on{background:var(--blue);color:#fff;box-shadow:0 4px 14px #3b8ed055}
-  .panels{position:relative;height:330px;overflow:hidden}
+  .panels{position:relative;height:430px;overflow:hidden}
   .panel{position:absolute;inset:0;opacity:0;transform:translateX(100%);transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .35s}
   .panel.left{transform:translateX(-100%)}
   .panel.on{opacity:1;transform:none}
@@ -147,13 +147,27 @@
       </div>
 
       <div class="panel" id="pKonv">
+        <div class="seg" id="cmode" style="margin-top:4px">
+          <button data-cm="quality" class="on">Pakai kualitas</button>
+          <button data-cm="target">Pakai target ukuran</button>
+        </div>
         <label>Format tujuan</label>
         <select id="fmt"></select>
-        <label>Kualitas: <span id="qv">85</span></label>
-        <input type="range" id="quality" min="30" max="100" value="85" />
+        <div id="blkQuality">
+          <label>Kualitas: <span id="qv">85</span></label>
+          <input type="range" id="quality" min="30" max="100" value="85" />
+        </div>
+        <div id="blkTarget" style="display:none">
+          <label>Ukuran file maksimal per gambar</label>
+          <div class="f">
+            <input type="number" id="ctarget" min="1" step="any" placeholder="contoh: 500" style="max-width:200px" />
+            <select id="cunit" style="max-width:110px"><option>KB</option><option selected>MB</option></select>
+          </div>
+        </div>
         <label>Resolusi PDF / desain (DPI)</label>
         <select id="dpi"><option>72</option><option selected>150</option><option>200</option><option>300</option></select>
         <label class="check"><input type="checkbox" id="merge" /> Gabung semua gambar jadi 1 PDF</label>
+        <div class="hint" id="est" style="white-space:pre-line"></div>
       </div>
     </div>
     <button class="btn" id="go">▶  MULAI</button>
@@ -366,6 +380,7 @@ function renderList() {
     list.appendChild(row);
   }
   refreshFormats();
+  scheduleEstimate();
 }
 
 function refreshFormats() {
@@ -399,6 +414,7 @@ function setMode(m) {
   $('#pKompres').classList.toggle('left', konv);
   $('#pKonv').classList.toggle('on', konv);
   $('#pKonv').classList.remove('left');
+  scheduleEstimate();
 }
 
 function readOpts() {
@@ -410,12 +426,13 @@ function readOpts() {
     dpi: +$('#dpi').value,
     merge: $('#merge').checked,
   };
-  if (mode === 'compress') {
-    const t = parseFloat($('#target').value);
-    if (!isNaN(t) && t > 0) o.target = Math.round(t * ($('#unit').value === 'MB' ? MB : KB));
-  } else if (o.fmt === '-') {
-    throw new Error('Tidak ada format yang cocok untuk file ini.');
-  }
+  const useTarget = mode === 'compress' || convMode === 'target';
+  const tEl = mode === 'compress' ? '#target' : '#ctarget';
+  const uEl = mode === 'compress' ? '#unit' : '#cunit';
+  const t = parseFloat($(tEl).value);
+  if (useTarget && !isNaN(t) && t > 0) o.target = Math.round(t * ($(uEl).value === 'MB' ? MB : KB));
+  if (mode === 'konv' && convMode === 'target' && !o.target) throw new Error('Isi target ukuran, atau pilih mode kualitas.');
+  if (mode === 'konv' && o.fmt === '-') throw new Error('Tidak ada format yang cocok untuk file ini.');
   return o;
 }
 
@@ -705,8 +722,8 @@ async function processItem(it, o) {
   if (cat === 'image') {
     const c = await imageToCanvas(file);
     if (o.fmt === 'PDF') return [{ name: `${base}_konv.pdf`, blob: await canvasesToPdf([c]) }];
-    const r = await fitCanvas(c, null, o.fmt, o.quality);
-    return [{ name: `${base}_konv.${extOf(o.fmt)}`, blob: r.blob }];
+    const r = await fitCanvas(c, o.target, o.fmt, o.quality);
+    return [{ name: `${base}_konv.${extOf(o.fmt)}`, blob: r.blob, note: r.note }];
   }
   if (cat === 'pdf') return convertPdf(file, o, base);
   if (cat === 'design') return convertDesign(file, o, base);
@@ -1009,6 +1026,57 @@ async function ocrFile(f, lang) {
   }
 }
 
+// ============================ ESTIMASI UKURAN ============================
+let estTimer = null;
+let convMode = 'quality'; // 'quality' | 'target'
+
+function setConvMode(m) {
+  convMode = m;
+  document.querySelectorAll('#cmode button').forEach((b) => b.classList.toggle('on', b.dataset.cm === m));
+  $('#blkQuality').style.display = m === 'quality' ? '' : 'none';
+  $('#blkTarget').style.display = m === 'target' ? '' : 'none';
+  scheduleEstimate();
+}
+function scheduleEstimate() {
+  clearTimeout(estTimer);
+  estTimer = setTimeout(updateEstimate, 350);
+}
+
+// Encode satu gambar contoh dengan pengaturan saat ini, lalu skalakan ke semua gambar
+async function updateEstimate() {
+  const el = $('#est');
+  if (mode !== 'konv') { el.textContent = ''; return; }
+  if (!items.length) { el.textContent = 'Tambahkan file untuk melihat estimasi ukuran.'; return; }
+
+  const imgs = items.filter((i) => i.cat === 'image');
+  const others = items.length - imgs.length;
+  const fmt = $('#fmt').value;
+  const tv = convMode === 'target' ? parseFloat($('#ctarget').value) : NaN;
+  let text;
+
+  if (!imgs.length) {
+    text = 'Estimasi hanya tersedia untuk gambar. Video, audio, dan PDF belum bisa diestimasi.';
+  } else if (!MIME[fmt]) {
+    text = `Estimasi belum tersedia untuk format ${fmt}.`;
+  } else if (!isNaN(tv) && tv > 0) {
+    text = `Ukuran akhir dibatasi maks. ${human(tv * ($('#cunit').value === 'MB' ? MB : KB))} per file.`;
+  } else {
+    try {
+      const sample = imgs[0];
+      const c = await imageToCanvas(sample.file);
+      const b = await enc(c, MIME[fmt], fmt === 'PNG' ? undefined : +$('#quality').value / 100);
+      const ratio = b.size / sample.file.size;
+      const total = imgs.reduce((s, i) => s + i.file.size, 0) * ratio;
+      text = `Perkiraan total: ~${human(total)} dari ${imgs.length} gambar\nContoh: ${sample.file.name} → ~${human(b.size)}`;
+    } catch (e) {
+      text = 'Tidak bisa mengestimasi: ' + e.message;
+    }
+  }
+
+  if (others && imgs.length) text += `\n${others} file lain tidak ikut diestimasi.`;
+  el.textContent = text;
+}
+
 // ============================ EVENT ============================
 const drop = $('#drop'), picker = $('#picker');
 drop.onclick = () => { if (!busy) picker.click(); };
@@ -1021,7 +1089,11 @@ window.addEventListener('drop', (e) => e.preventDefault());
 
 $('#mKompres').onclick = () => !busy && setMode('compress');
 $('#mKonv').onclick = () => !busy && setMode('konv');
-$('#quality').oninput = (e) => { $('#qv').textContent = e.target.value; };
+$('#quality').oninput = (e) => { $('#qv').textContent = e.target.value; scheduleEstimate(); };
+['#fmt', '#dpi', '#ctarget', '#cunit'].forEach((s) => {
+  $(s).addEventListener('input', scheduleEstimate);
+  $(s).addEventListener('change', scheduleEstimate);
+});
 $('#preset').onchange = (e) => {
   if (!e.target.value) return;
   const [v, u] = e.target.value.split('|');
@@ -1039,6 +1111,8 @@ $('#zipAll').onclick = async () => {
   a.download = 'hasil-kompresor.zip';
   a.click();
 };
+
+document.querySelectorAll('#cmode button').forEach((b) => b.onclick = () => setConvMode(b.dataset.cm));
 
 // dialog alat
 $('#openTools').onclick = () => $('#tools').showModal();
@@ -1104,6 +1178,7 @@ document.querySelectorAll('[data-act]').forEach((btn) => btn.onclick = () => {
 
 // ============================ INIT ============================
 setMode('compress');
+setConvMode('quality');
 renderList();
 log('Siap. Semua proses berjalan di browser Anda, file tidak dikirim ke server.');
 log('  Library inti: ' + (window.PDFLib && window.JSZip && window.agPsd ? 'OK' : 'sebagian gagal dimuat, cek koneksi'));
