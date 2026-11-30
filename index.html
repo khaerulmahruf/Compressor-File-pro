@@ -12,6 +12,7 @@
        background:radial-gradient(900px 500px at 0% -10%,#1f2a4d,transparent 60%),
                   radial-gradient(800px 500px at 100% 0%,#2a1f4d,transparent 55%),var(--bg)}
   header{max-width:1180px;margin:0 auto;padding:26px 20px 12px;display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+  header .grow{flex:1}
   h1{margin:0;font-size:28px;letter-spacing:.3px}
   .sub{color:var(--muted);font-size:14px}
   main{max-width:1180px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:1.5fr 1fr;gap:18px}
@@ -20,14 +21,11 @@
   .card h3{margin:0 0 10px;font-size:13px;color:var(--muted);font-weight:600;letter-spacing:.5px;text-transform:uppercase}
   .wide{grid-column:1/-1}
 
-  /* drop zone */
-  .drop{border:2px dashed var(--line);border-radius:14px;padding:26px 16px;text-align:center;cursor:pointer;
-        background:var(--card2);transition:all .25s ease}
+  .drop{border:2px dashed var(--line);border-radius:14px;padding:26px 16px;text-align:center;cursor:pointer;background:var(--card2);transition:all .25s ease}
   .drop:hover,.drop.over{border-color:var(--blue);background:#243149;transform:translateY(-2px)}
   .drop b{display:block;font-size:17px;margin-bottom:4px}
   .drop span{color:var(--muted);font-size:13px}
 
-  /* daftar file */
   #list{margin-top:12px;max-height:340px;overflow:auto;display:flex;flex-direction:column;gap:8px;padding-right:4px}
   .empty{color:var(--muted);text-align:center;padding:36px 0;font-size:14px}
   .row,.out{display:flex;align-items:center;gap:12px;background:var(--card2);border-radius:12px;padding:10px 12px;animation:in .3s ease}
@@ -43,34 +41,33 @@
   .x{background:none;border:0;color:var(--muted);font-size:18px;cursor:pointer;padding:2px 6px;border-radius:8px}
   .x:hover{color:var(--red);background:#3a2024}
 
-  /* mode */
   .seg{display:flex;background:var(--card2);border-radius:12px;padding:4px;margin-bottom:12px}
   .seg button{flex:1;border:0;background:none;color:var(--muted);padding:10px;border-radius:9px;font-weight:600;cursor:pointer;transition:all .3s}
   .seg button.on{background:var(--blue);color:#fff;box-shadow:0 4px 14px #3b8ed055}
-  .panels{position:relative;height:300px;overflow:hidden}
+  .panels{position:relative;height:330px;overflow:hidden}
   .panel{position:absolute;inset:0;opacity:0;transform:translateX(100%);transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .35s}
   .panel.left{transform:translateX(-100%)}
   .panel.on{opacity:1;transform:none}
   label{display:block;font-size:13px;color:var(--muted);margin:12px 0 6px}
   .f{display:flex;gap:8px;align-items:center}
-  input[type=number],select{background:var(--card2);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:9px 11px;font-size:14px;width:100%}
+  input[type=number],input[type=text],select{background:var(--card2);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:9px 11px;font-size:14px;width:100%}
   input[type=range]{width:100%;accent-color:var(--blue)}
   .hint{color:var(--muted);font-size:12px;margin-top:8px;line-height:1.5}
-  .check{display:flex;gap:8px;align-items:center;color:var(--text);margin-top:14px}
+  .check{display:flex;gap:8px;align-items:center;color:var(--text);margin-top:12px;font-size:14px}
 
-  /* tombol */
   .btn{border:0;border-radius:12px;padding:10px 16px;font-weight:600;color:#fff;background:var(--blue);cursor:pointer;transition:background .2s,transform .1s}
   .btn:hover{background:var(--blueH)}
   .btn:active{transform:scale(.98)}
   .btn:disabled{opacity:.5;cursor:not-allowed}
   .btn.ghost{background:transparent;border:1px solid var(--line);color:var(--text)}
   .btn.ghost:hover{background:var(--card2)}
+  .btn.tool{background:var(--card2);color:var(--text);width:100%;text-align:left;margin-top:6px}
+  .btn.tool:hover{background:#3a3d48}
   #go{width:100%;padding:15px;font-size:16px;margin-top:14px;background:var(--green)}
   #go:hover{background:var(--greenH)}
   body.konv #go{background:var(--violet)}
   body.konv #go:hover{background:var(--violetH)}
 
-  /* progres & hasil */
   .bar{height:12px;background:var(--card2);border-radius:999px;overflow:hidden;margin:6px 0 10px}
   .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--green));transition:width .35s ease}
   #status{font-size:14px;color:var(--muted)}
@@ -80,8 +77,22 @@
   a.dl:hover{background:var(--greenH)}
   #log{background:#111216;border-radius:12px;padding:12px;height:150px;overflow:auto;font:12px Consolas,monospace;color:#b8bcc8;white-space:pre-wrap}
 
+  /* dialog alat */
+  dialog{background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:16px;width:min(680px,94vw);padding:0;box-shadow:0 20px 60px #000a}
+  dialog::backdrop{background:#0009}
+  .dhead{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;border-bottom:1px solid var(--line)}
+  .dhead b{font-size:17px}
+  .tabs{display:flex;gap:6px;padding:10px 14px;background:var(--card2);flex-wrap:wrap}
+  .tabs button{border:0;background:none;color:var(--muted);padding:8px 12px;border-radius:9px;cursor:pointer;font-weight:600}
+  .tabs button.on{background:var(--blue);color:#fff}
+  .tp{display:none;padding:16px 18px;max-height:62vh;overflow:auto}
+  .tp.on{display:block;animation:in .3s ease}
+  .tp .note{color:var(--muted);font-size:12px;margin-top:10px;line-height:1.5}
+  .tp .inl{display:flex;gap:8px;align-items:center;margin-top:6px;flex-wrap:wrap}
+  .tp .inl input{width:auto;flex:1;min-width:90px}
+
   .toast{position:fixed;right:20px;bottom:20px;background:var(--card);border:1px solid var(--line);padding:12px 16px;
-         border-radius:12px;box-shadow:0 10px 30px #0008;transform:translateY(120%);opacity:0;transition:all .35s ease;max-width:360px}
+         border-radius:12px;box-shadow:0 10px 30px #0008;transform:translateY(120%);opacity:0;transition:all .35s ease;max-width:360px;z-index:9}
   .toast.show{transform:none;opacity:1}
 </style>
 </head>
@@ -89,7 +100,9 @@
 
 <header>
   <h1>Kompresor Pro</h1>
-  <span class="sub">kompres • konversi • target ukuran — berjalan sepenuhnya di browser</span>
+  <span class="sub">kompres • konversi • alat — berjalan sepenuhnya di browser</span>
+  <span class="grow"></span>
+  <button class="btn ghost" id="openTools">🧰 Alat tambahan</button>
 </header>
 
 <main>
@@ -116,15 +129,21 @@
     </div>
     <div class="panels">
       <div class="panel on" id="pKompres">
+        <label>Preset tujuan</label>
+        <select id="preset">
+          <option value="">Manual</option>
+          <option value="16|MB">WhatsApp (16 MB)</option>
+          <option value="25|MB">Email / Gmail (25 MB)</option>
+          <option value="10|MB">Discord gratis (10 MB)</option>
+          <option value="8|MB">Instagram foto (8 MB)</option>
+        </select>
         <label>Target ukuran per file</label>
         <div class="f">
           <input type="number" id="target" min="1" step="any" value="2" style="max-width:140px" />
           <select id="unit" style="max-width:110px"><option>KB</option><option selected>MB</option></select>
         </div>
-        <div class="hint">
-          Kosongkan target untuk kompres maksimal. Gambar, video, dan audio mencoba mendekati target.
-          PDF dan desain diubah menjadi gambar per halaman, sehingga teks tidak bisa diseleksi lagi.
-        </div>
+        <div class="hint">Kosongkan target untuk kompres maksimal. PDF dan desain diubah menjadi gambar per halaman, sehingga teks tidak bisa diseleksi lagi.</div>
+        <label class="check"><input type="checkbox" id="hashchk" /> Catat SHA-256 input di log CSV</label>
       </div>
 
       <div class="panel" id="pKonv">
@@ -163,9 +182,56 @@
   </section>
 </main>
 
+<!-- DIALOG ALAT TAMBAHAN -->
+<dialog id="tools">
+  <div class="dhead"><b>Alat tambahan</b><button class="x" id="toolsClose">✕</button></div>
+  <div class="tabs">
+    <button data-tab="pdf" class="on">PDF</button>
+    <button data-tab="media">Gambar & Video</button>
+    <button data-tab="meta">Metadata & Hash</button>
+    <button data-tab="ocr">OCR</button>
+  </div>
+
+  <section class="tp on" data-p="pdf">
+    <button class="btn tool" data-act="merge">Gabung PDF (pilih beberapa)</button>
+    <div class="inl"><span>Pisah tiap</span><input type="number" id="splitN" value="1" min="1" style="max-width:90px" /><span>halaman</span>
+      <button class="btn" data-act="split">Pisah</button></div>
+    <div class="inl"><select id="rot" style="max-width:120px"><option>90</option><option>180</option><option>270</option></select>
+      <button class="btn" data-act="rotate">Putar halaman</button></div>
+    <div class="inl"><input type="text" id="wmText" placeholder="Teks watermark, contoh: RAHASIA" />
+      <button class="btn" data-act="wm">Watermark</button></div>
+    <div class="note">Proteksi password dan buka kunci PDF hanya tersedia di versi desktop. Library yang dipakai di browser tidak mendukung pembuatan PDF terenkripsi.</div>
+  </section>
+
+  <section class="tp" data-p="media">
+    <div class="inl"><span>Ubah ukuran maks</span><input type="number" id="rw" value="1920" style="max-width:100px" /><span>×</span>
+      <input type="number" id="rh" value="1920" style="max-width:100px" /><span>px</span>
+      <button class="btn" data-act="resize">Ubah</button></div>
+    <div class="inl"><span>Potong video dari</span><input type="number" id="ts" value="0" step="any" style="max-width:90px" />
+      <span>sampai</span><input type="number" id="te" value="10" step="any" style="max-width:90px" />
+      <span>detik</span><button class="btn" data-act="trim">Potong</button></div>
+    <div class="inl"><span>Thumbnail pada detik</span><input type="number" id="tt" value="1" step="any" style="max-width:90px" />
+      <button class="btn" data-act="thumb">Buat thumbnail</button></div>
+    <div class="note">Ubah ukuran hanya mengecilkan gambar yang lebih besar dari batas. Potong dan thumbnail memakai ffmpeg.wasm (dimuat saat pertama kali dipakai).</div>
+  </section>
+
+  <section class="tp" data-p="meta">
+    <button class="btn tool" data-act="strip">Hapus metadata (foto, PDF, video, audio)</button>
+    <button class="btn tool" data-act="hash">Hitung SHA-256 file (tampil di log)</button>
+    <button class="btn tool" data-act="rename">Batch rename (salin dengan pola nama)</button>
+    <div class="note">Pola nama memakai {n} untuk nomor dan {nama} untuk nama asli. Contoh: laporan_{n:03d}. File asli tidak diubah.</div>
+  </section>
+
+  <section class="tp" data-p="ocr">
+    <div class="inl"><span>Bahasa OCR</span><input type="text" id="lang" value="ind+eng" style="max-width:160px" />
+      <button class="btn" data-act="ocr">Jalankan OCR</button></div>
+    <div class="note">OCR menghasilkan file TXT (gambar atau PDF per halaman). Data bahasa diunduh dari CDN saat pertama kali dipakai. PDF yang bisa dicari dan konversi dokumen Office hanya tersedia di versi desktop.</div>
+  </section>
+</dialog>
+
 <div class="toast" id="toast"></div>
 
-<!-- Library klasik (membuat global: PDFLib, JSZip, agPsd) -->
+<!-- Library klasik (global: PDFLib, JSZip, agPsd) -->
 <script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/ag-psd@24.0.0/dist/bundle.js"></script>
@@ -201,12 +267,13 @@ const CAT_COLOR = { image: '#7c5cff', pdf: '#e5484d', design: '#d6336c', video: 
 const FF_ESM = 'https://cdn.jsdelivr.net/npm/@ffmpeg/ffmpeg@0.12.10/+esm';
 const UTIL_ESM = 'https://cdn.jsdelivr.net/npm/@ffmpeg/util@0.12.1/+esm';
 const CORE = 'https://cdn.jsdelivr.net/npm/@ffmpeg/core-st@0.12.6/dist/esm';
+const TESS_JS = 'https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js';
 
 // ============================ STATE ============================
 let items = [];     // { file, cat, label, cls, el }
 let results = [];   // { name, blob, note }
 let busy = false, mode = 'compress';
-let ff = null, ffLoading = null;
+let ff = null, ffLoading = null, tessLoading = null;
 
 // ============================ UTILITAS ============================
 const ext = (n) => '.' + (n.split('.').pop() || '').toLowerCase();
@@ -254,6 +321,26 @@ function uniq(name) {
   let i = 2;
   while (used.has(`${b} (${i})${e}`)) i++;
   return `${b} (${i})${e}`;
+}
+
+function addResult(name, blob, note = '') {
+  results.push({ name: uniq(name), blob, note });
+}
+
+async function sha256(file) {
+  const d = await crypto.subtle.digest('SHA-256', await file.arrayBuffer());
+  return [...new Uint8Array(d)].map((b) => b.toString(16).padStart(2, '0')).join('');
+}
+
+function csvCell(v) {
+  const s = String(v ?? '');
+  return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+}
+
+function fmtName(pat, n, nama) {
+  return pat
+    .replace(/\{n(?::0(\d)d)?\}/g, (_, w) => String(n).padStart(+w || 1, '0'))
+    .replace(/\{nama\}/g, nama);
 }
 
 // ============================ DAFTAR FILE ============================
@@ -363,7 +450,6 @@ function scaleCanvas(src, s, fill) {
   return c;
 }
 
-// Kompres canvas ke format tertentu; cari kualitas terbaik di bawah target, kalau belum cukup perkecil resolusi
 async function fitCanvas(src, target, fmt, q) {
   const mime = MIME[fmt], lossy = fmt !== 'PNG', fill = fmt === 'JPG';
   let s = 1;
@@ -415,13 +501,16 @@ async function pageCanvas(page, dpi) {
   return c;
 }
 
-// Ambil bagian PDF dari file .ai (AI modern menyimpan PDF di dalamnya)
 async function aiBytes(file) {
   const u8 = new Uint8Array(await file.arrayBuffer());
   for (let i = 0; i < u8.length - 4; i++) {
     if (u8[i] === 0x25 && u8[i + 1] === 0x50 && u8[i + 2] === 0x44 && u8[i + 3] === 0x46) return u8.slice(i);
   }
   throw new Error('AI ini tidak berisi PDF (AI lama tanpa kompatibilitas PDF)');
+}
+
+async function loadPdfLib(file) {
+  return PDFLib.PDFDocument.load(await file.arrayBuffer(), { ignoreEncryption: true, updateMetadata: false });
 }
 
 async function rasterPdf(doc, dpi, q) {
@@ -491,7 +580,6 @@ async function convertDesign(file, o, base) {
     if (file.name.toLowerCase().endsWith('.psd')) {
       return [{ name: `${base}_konv.pdf`, blob: await canvasesToPdf([await designCanvas(file, o.dpi)]) }];
     }
-    // AI: vektor tetap vektor
     return [{ name: `${base}_konv.pdf`, blob: new Blob([await aiBytes(file)], { type: 'application/pdf' }) }];
   }
   const c = await designCanvas(file, o.dpi);
@@ -520,13 +608,14 @@ async function getFF() {
   return ffLoading;
 }
 
-async function ffRun(file, args, outName) {
+// pre: opsi sebelum -i (misal -ss), args: opsi sesudah -i
+async function ffRun(file, args, outName, pre = []) {
   const f = await getFF();
   const inName = 'in' + ext(file.name);
   await f.writeFile(inName, new Uint8Array(await file.arrayBuffer()));
   try {
     await f.deleteFile(outName).catch(() => {});
-    const code = await f.exec(['-i', inName, ...args, outName]);
+    const code = await f.exec([...pre, '-i', inName, ...args, outName]);
     if (code !== 0) throw new Error(`ffmpeg gagal (kode ${code})`);
     return new Blob([await f.readFile(outName)]);
   } finally {
@@ -570,11 +659,11 @@ async function zipOther(file, target, base) {
   for (let i = 0, n = 1; i < blob.size; i += target, n++) {
     parts.push({ name: `${base}.zip.${String(n).padStart(3, '0')}`, blob: blob.slice(i, i + target), note: '' });
   }
-  parts[0].note = `(dibagi ${parts.length} bagian; gabung ulang dengan: copy /b ${base}.zip.* ${base}.zip)`;
+  parts[0].note = `(dibagi ${parts.length} bagian; gabung: copy /b ${base}.zip.* ${base}.zip)`;
   return parts;
 }
 
-// ============================ DISPATCHER ============================
+// ============================ PROSES UTAMA ============================
 async function processItem(it, o) {
   const { file, cat } = it;
   const base = stem(file.name);
@@ -611,7 +700,7 @@ async function processItem(it, o) {
     return zipOther(file, o.target, base);
   }
 
-  // ----- konversi -----
+  // konversi
   if (!WEB_OUT[cat].includes(o.fmt)) throw new Error(`${o.fmt} tidak didukung untuk file ${cat} di versi web`);
   if (cat === 'image') {
     const c = await imageToCanvas(file);
@@ -621,17 +710,16 @@ async function processItem(it, o) {
   }
   if (cat === 'pdf') return convertPdf(file, o, base);
   if (cat === 'design') return convertDesign(file, o, base);
-  // video & audio
   const b = await ffRun(file, MEDIA[o.fmt], 'out.' + extOf(o.fmt).toLowerCase());
   return [{ name: `${base}_konv.${extOf(o.fmt)}`, blob: b }];
 }
 
-// ============================ RUN ============================
 async function start() {
   if (busy) return;
   if (!items.length) return toast('Tambahkan file dulu.');
   let o;
   try { o = readOpts(); } catch (e) { return toast(e.message); }
+  const wantHash = $('#hashchk').checked;
 
   busy = true;
   results = [];
@@ -642,12 +730,21 @@ async function start() {
   setBar(0);
   log(`--- ${o.mode === 'compress' ? 'kompres' : 'konversi'} dimulai (${items.length} file) ---`);
 
+  const records = [];
+  const rec = (it, status, keterangan, digest = '') => ({
+    waktu: new Date().toISOString().slice(0, 19),
+    file: it.file.name,
+    status,
+    ukuran_asal_byte: it.file.size,
+    keterangan,
+    sha256_input: digest,
+  });
+
   let done = 0, ok = 0, fail = 0;
   const total = items.length;
   const skip = new Set();
 
   try {
-    // gabung banyak gambar jadi satu PDF
     if (o.mode === 'konv' && o.fmt === 'PDF' && o.merge) {
       const imgs = items.filter((i) => i.cat === 'image');
       if (imgs.length) {
@@ -655,12 +752,12 @@ async function start() {
         try {
           const canv = [];
           for (const it of imgs) canv.push(await imageToCanvas(it.file));
-          results.push({ name: uniq('gabungan.pdf'), blob: await canvasesToPdf(canv), note: '' });
-          imgs.forEach((it) => setStatus(it, 'Selesai', 'ok'));
+          addResult('gabungan.pdf', await canvasesToPdf(canv));
+          imgs.forEach((it) => { setStatus(it, 'Selesai', 'ok'); records.push(rec(it, 'OK', 'digabung ke gabungan.pdf')); });
           ok += imgs.length;
           log(`[gabungan] ${imgs.length} gambar jadi gabungan.pdf`);
         } catch (e) {
-          imgs.forEach((it) => setStatus(it, 'Gagal', 'err'));
+          imgs.forEach((it) => { setStatus(it, 'Gagal', 'err'); records.push(rec(it, 'GAGAL', e.message)); });
           fail += imgs.length;
           log('GAGAL gabung: ' + e.message);
         }
@@ -673,15 +770,19 @@ async function start() {
       if (skip.has(it)) continue;
       setStatus(it, 'Proses…', 'run');
       $('#status').textContent = `Memproses ${it.file.name}…`;
+      const digest = wantHash ? await sha256(it.file) : '';
       try {
         const outs = await processItem(it, o);
-        for (const x of outs) results.push({ ...x, name: uniq(x.name) });
+        for (const x of outs) addResult(x.name, x.blob, x.note || '');
         setStatus(it, 'Selesai', 'ok');
         ok++;
-        log(`[${it.file.name}] ` + outs.map((x) => `${x.name} (${human(x.blob.size)})${x.note ? ' ' + x.note : ''}`).join(', '));
+        const ket = outs.map((x) => `${x.name} (${human(x.blob.size)})${x.note ? ' ' + x.note : ''}`).join(', ');
+        records.push(rec(it, 'OK', ket, digest));
+        log(`[${it.file.name}] ${ket}`);
       } catch (e) {
         setStatus(it, 'Gagal', 'err');
         fail++;
+        records.push(rec(it, 'GAGAL', e.message, digest));
         log(`[${it.file.name}] GAGAL: ${e.message}`);
       }
       done++;
@@ -693,6 +794,12 @@ async function start() {
     go.textContent = '▶  MULAI';
     setBar(1);
     $('#status').textContent = `Selesai: ${ok} berhasil, ${fail} gagal`;
+    if (records.length) {
+      const cols = ['waktu', 'file', 'status', 'ukuran_asal_byte', 'keterangan', 'sha256_input'];
+      const csv = '\ufeff' + [cols.join(','), ...records.map((r) => cols.map((c) => csvCell(r[c])).join(','))].join('\n');
+      addResult(`log_${Date.now()}.csv`, new Blob([csv], { type: 'text/csv;charset=utf-8' }), 'log');
+      log('Log CSV dibuat.');
+    }
     log('--- selesai ---');
     renderOutputs();
     toast(`Selesai: ${ok} berhasil${fail ? ', ' + fail + ' gagal' : ''}`);
@@ -712,14 +819,194 @@ function renderOutputs() {
     const d = document.createElement('div');
     d.className = 'out';
     d.innerHTML = `<div class="name"><b></b><small>${human(r.blob.size)}${r.note ? ' • ' + r.note : ''}</small></div>
-                   <a class="dl" href="${URL.createObjectURL(r.blob)}"></a>`;
+                   <a class="dl" href="${URL.createObjectURL(r.blob)}">Unduh</a>`;
     d.querySelector('b').textContent = r.name;
     const a = d.querySelector('a');
-    a.textContent = 'Unduh';
     a.download = r.name;
     box.appendChild(d);
   }
   $('#zipWrap').style.display = '';
+}
+
+// ============================ ALAT TAMBAHAN ============================
+// Dialog file harus dibuka langsung dari klik (sinkron), jadi input dibuat di handler klik.
+function pickFiles(accept) {
+  return new Promise((res) => {
+    const i = document.createElement('input');
+    i.type = 'file';
+    i.multiple = true;
+    if (accept) i.accept = accept;
+    i.onchange = () => res(Array.from(i.files));
+    i.click();
+  });
+}
+
+async function runTool(label, files, fn, multi = false) {
+  if (busy) return toast('Tunggu proses yang sedang berjalan.');
+  if (!files.length) return;
+  busy = true;
+  setBar(0);
+  log(`--- ${label} (${files.length} file) ---`);
+  let ok = 0, fail = 0;
+  try {
+    if (multi) {
+      try {
+        const outs = await fn(files);
+        outs.forEach((o) => addResult(o.name, o.blob, o.note || ''));
+        ok = 1;
+        log(`[${label}] ${outs.map((o) => o.name).join(', ')}`);
+      } catch (e) { fail = 1; log(`GAGAL ${label}: ${e.message}`); }
+    } else {
+      for (let i = 0; i < files.length; i++) {
+        const f = files[i];
+        try {
+          const outs = await fn(f);
+          outs.forEach((o) => addResult(o.name, o.blob, o.note || ''));
+          ok++;
+          if (outs.length) log(`[${f.name}] ${outs.map((o) => o.name).join(', ')}`);
+        } catch (e) {
+          fail++;
+          log(`[${f.name}] GAGAL: ${e.message}`);
+        }
+        setBar((i + 1) / files.length);
+      }
+    }
+  } finally {
+    busy = false;
+    setBar(1);
+    $('#status').textContent = `${label}: ${ok} berhasil, ${fail} gagal`;
+    log(`--- ${label} selesai ---`);
+    renderOutputs();
+  }
+}
+
+async function pdfMerge(files) {
+  const out = await PDFLib.PDFDocument.create();
+  for (const f of files) {
+    const src = await loadPdfLib(f);
+    const pages = await out.copyPages(src, src.getPageIndices());
+    pages.forEach((p) => out.addPage(p));
+  }
+  return [{ name: 'gabungan.pdf', blob: new Blob([await out.save()], { type: 'application/pdf' }) }];
+}
+
+async function pdfSplit(f, n) {
+  const src = await loadPdfLib(f);
+  const count = src.getPageCount();
+  const outs = [];
+  for (let s = 0, k = 1; s < count; s += n, k++) {
+    const d = await PDFLib.PDFDocument.create();
+    const idx = [];
+    for (let i = s; i < Math.min(count, s + n); i++) idx.push(i);
+    (await d.copyPages(src, idx)).forEach((p) => d.addPage(p));
+    outs.push({ name: `${stem(f.name)}_bag${String(k).padStart(3, '0')}.pdf`, blob: new Blob([await d.save()], { type: 'application/pdf' }) });
+  }
+  return outs;
+}
+
+async function pdfRotate(f, deg) {
+  const doc = await loadPdfLib(f);
+  doc.getPages().forEach((p) => p.setRotation(PDFLib.degrees((p.getRotation().angle + deg) % 360)));
+  return [{ name: `${stem(f.name)}_putar.pdf`, blob: new Blob([await doc.save()], { type: 'application/pdf' }) }];
+}
+
+async function pdfWatermark(f, text) {
+  const doc = await loadPdfLib(f);
+  const font = await doc.embedFont(PDFLib.StandardFonts.HelveticaBold);
+  const ang = Math.PI / 4;
+  doc.getPages().forEach((p) => {
+    const { width, height } = p.getSize();
+    const size = Math.max(24, Math.min(width, height) / 12);
+    const tw = font.widthOfTextAtSize(text, size);
+    p.drawText(text, {
+      x: width / 2 - (tw / 2) * Math.cos(ang),
+      y: height / 2 - (tw / 2) * Math.sin(ang),
+      size, font,
+      color: PDFLib.rgb(0.5, 0.5, 0.5),
+      opacity: 0.25,
+      rotate: PDFLib.degrees(45),
+    });
+  });
+  return [{ name: `${stem(f.name)}_wm.pdf`, blob: new Blob([await doc.save()], { type: 'application/pdf' }) }];
+}
+
+async function stripMetadata(f) {
+  const cat = category(f.name);
+  const e = ext(f.name);
+  if (cat === 'image') {
+    const c = await imageToCanvas(f);
+    const mime = e === '.png' ? 'image/png' : e === '.webp' ? 'image/webp' : 'image/jpeg';
+    const blob = await enc(scaleCanvas(c, 1, mime === 'image/jpeg'), mime, 0.95);
+    return [{ name: `${stem(f.name)}_bersih${e}`, blob }];
+  }
+  if (cat === 'pdf') {
+    const doc = await loadPdfLib(f);
+    doc.setTitle(''); doc.setAuthor(''); doc.setSubject(''); doc.setKeywords([]); doc.setCreator(''); doc.setProducer('');
+    return [{ name: `${stem(f.name)}_bersih.pdf`, blob: new Blob([await doc.save()], { type: 'application/pdf' }) }];
+  }
+  if (cat === 'video' || cat === 'audio') {
+    const b = await ffRun(f, ['-map_metadata', '-1', '-c', 'copy'], 'out' + e);
+    return [{ name: `${stem(f.name)}_bersih${e}`, blob: b }];
+  }
+  throw new Error('tidak ada metadata yang bisa dihapus untuk jenis file ini');
+}
+
+async function resizeOne(f, mw, mh) {
+  const c0 = await imageToCanvas(f);
+  const s = Math.min(1, mw / c0.width, mh / c0.height);
+  const e = ext(f.name);
+  const mime = e === '.png' ? 'image/png' : e === '.webp' ? 'image/webp' : 'image/jpeg';
+  const c = scaleCanvas(c0, s, mime === 'image/jpeg');
+  return [{ name: `${stem(f.name)}_${c.width}x${c.height}${e}`, blob: await enc(c, mime, 0.92) }];
+}
+
+async function trimVideo(f, s, e) {
+  if (e <= s) throw new Error('waktu selesai harus lebih besar dari waktu mulai');
+  const b = await ffRun(f, ['-t', String(e - s), '-c:v', 'libx264', '-crf', '23', '-preset', 'veryfast', '-c:a', 'aac'], 'out.mp4', ['-ss', String(s)]);
+  return [{ name: `${stem(f.name)}_potong.mp4`, blob: b }];
+}
+
+async function thumbVideo(f, at) {
+  const b = await ffRun(f, ['-frames:v', '1', '-q:v', '2'], 'thumb.jpg', ['-ss', String(at)]);
+  return [{ name: `${stem(f.name)}_thumb.jpg`, blob: b }];
+}
+
+function loadTess() {
+  if (window.Tesseract) return Promise.resolve();
+  if (!tessLoading) {
+    tessLoading = new Promise((res, rej) => {
+      const s = document.createElement('script');
+      s.src = TESS_JS;
+      s.onload = res;
+      s.onerror = () => { tessLoading = null; rej(new Error('gagal memuat Tesseract')); };
+      document.head.appendChild(s);
+    });
+  }
+  return tessLoading;
+}
+
+async function ocrFile(f, lang) {
+  await loadTess();
+  log('Menyiapkan OCR (data bahasa diunduh saat pertama kali)...');
+  const worker = await Tesseract.createWorker(lang);
+  try {
+    let txt = '';
+    if (category(f.name) === 'pdf') {
+      const doc = await openPdf(new Uint8Array(await f.arrayBuffer()));
+      for (let n = 1; n <= doc.numPages; n++) {
+        const c = await pageCanvas(await doc.getPage(n), 200);
+        const { data } = await worker.recognize(c);
+        txt += `--- halaman ${n} ---\n${data.text}\n`;
+      }
+    } else {
+      const c = await imageToCanvas(f);
+      const { data } = await worker.recognize(c);
+      txt = data.text;
+    }
+    return [{ name: `${stem(f.name)}_ocr.txt`, blob: new Blob([txt], { type: 'text/plain;charset=utf-8' }), note: 'OCR (teks saja)' }];
+  } finally {
+    await worker.terminate();
+  }
 }
 
 // ============================ EVENT ============================
@@ -735,6 +1022,12 @@ window.addEventListener('drop', (e) => e.preventDefault());
 $('#mKompres').onclick = () => !busy && setMode('compress');
 $('#mKonv').onclick = () => !busy && setMode('konv');
 $('#quality').oninput = (e) => { $('#qv').textContent = e.target.value; };
+$('#preset').onchange = (e) => {
+  if (!e.target.value) return;
+  const [v, u] = e.target.value.split('|');
+  $('#target').value = v;
+  $('#unit').value = u;
+};
 $('#clear').onclick = () => { if (!busy) { items = []; renderList(); } };
 $('#go').onclick = start;
 $('#zipAll').onclick = async () => {
@@ -747,15 +1040,74 @@ $('#zipAll').onclick = async () => {
   a.click();
 };
 
+// dialog alat
+$('#openTools').onclick = () => $('#tools').showModal();
+$('#toolsClose').onclick = () => $('#tools').close();
+document.querySelectorAll('.tabs button').forEach((b) => b.onclick = () => {
+  document.querySelectorAll('.tabs button').forEach((x) => x.classList.toggle('on', x === b));
+  document.querySelectorAll('.tp').forEach((p) => p.classList.toggle('on', p.dataset.p === b.dataset.tab));
+});
+
+document.querySelectorAll('[data-act]').forEach((btn) => btn.onclick = () => {
+  const act = btn.dataset.act;
+  if (act === 'merge') return pickFiles('.pdf').then((fs) => runTool('Gabung PDF', fs, pdfMerge, true));
+  if (act === 'split') {
+    const n = Math.max(1, parseInt($('#splitN').value, 10) || 1);
+    return pickFiles('.pdf').then((fs) => runTool('Pisah PDF', fs, (f) => pdfSplit(f, n)));
+  }
+  if (act === 'rotate') {
+    const deg = parseInt($('#rot').value, 10);
+    return pickFiles('.pdf').then((fs) => runTool('Putar PDF', fs, (f) => pdfRotate(f, deg)));
+  }
+  if (act === 'wm') {
+    const text = $('#wmText').value.trim();
+    if (!text) return toast('Isi teks watermark dulu.');
+    return pickFiles('.pdf').then((fs) => runTool('Watermark', fs, (f) => pdfWatermark(f, text)));
+  }
+  if (act === 'resize') {
+    const mw = +$('#rw').value, mh = +$('#rh').value;
+    if (!(mw > 0 && mh > 0)) return toast('Ukuran harus angka lebih dari 0.');
+    return pickFiles('image/*').then((fs) => runTool('Ubah ukuran', fs, (f) => resizeOne(f, mw, mh)));
+  }
+  if (act === 'trim') {
+    const s = +$('#ts').value, e = +$('#te').value;
+    return pickFiles('video/*,audio/*').then((fs) => runTool('Potong video', fs, (f) => trimVideo(f, s, e)));
+  }
+  if (act === 'thumb') {
+    const at = +$('#tt').value;
+    return pickFiles('video/*').then((fs) => runTool('Thumbnail', fs, (f) => thumbVideo(f, at)));
+  }
+  if (act === 'strip') return pickFiles('').then((fs) => runTool('Hapus metadata', fs, stripMetadata));
+  if (act === 'hash') {
+    return pickFiles('').then((fs) => runTool('SHA-256', fs, async (f) => {
+      log(`[${f.name}] SHA-256 ${await sha256(f)}`);
+      return [];
+    }));
+  }
+  if (act === 'rename') {
+    const pat = prompt('Pola nama (contoh: laporan_{n:03d})', 'file_{n:03d}');
+    if (!pat) return;
+    return pickFiles('').then((fs) => {
+      let n = 0;
+      return runTool('Batch rename', fs, async (f) => {
+        n++;
+        const name = fmtName(pat, n, stem(f.name)).replace(/[<>:"/\\|?*]/g, '_') + ext(f.name);
+        return [{ name, blob: f }];
+      });
+    });
+  }
+  if (act === 'ocr') {
+    const lang = $('#lang').value.trim() || 'eng';
+    return pickFiles('image/*,.pdf').then((fs) => runTool('OCR', fs, (f) => ocrFile(f, lang)));
+  }
+});
+
 // ============================ INIT ============================
 setMode('compress');
 renderList();
 log('Siap. Semua proses berjalan di browser Anda, file tidak dikirim ke server.');
-log('  PDF       : ' + (pdfjsLib ? 'OK' : '-'));
-log('  PSD       : ' + (window.agPsd ? 'OK' : 'library gagal dimuat'));
-log('  ZIP       : ' + (window.JSZip ? 'OK' : 'library gagal dimuat'));
-log('  PDF buat  : ' + (window.PDFLib ? 'OK' : 'library gagal dimuat'));
-log('  Video/audio dimuat otomatis saat pertama kali dibutuhkan.');
+log('  Library inti: ' + (window.PDFLib && window.JSZip && window.agPsd ? 'OK' : 'sebagian gagal dimuat, cek koneksi'));
+log('  Video/audio dan OCR dimuat otomatis saat pertama kali dibutuhkan.');
 </script>
 </body>
 </html>
