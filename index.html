@@ -8,18 +8,19 @@
   :root{--bg:#17181c;--card:#23242a;--card2:#2c2e36;--line:#3a3d48;--text:#ececf1;--muted:#9698a6;
         --blue:#3b8ed0;--blueH:#2f78b3;--green:#2fa572;--greenH:#248a5f;--violet:#7c5cff;--violetH:#6247e0;--red:#e5484d}
   *{box-sizing:border-box}
+  [hidden]{display:none !important}
+  .btn.ghost.on{border-color:var(--blue);color:var(--blue)}
   body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,sans-serif;color:var(--text);min-height:100vh;padding-bottom:40px;
-       background:radial-gradient(900px 500px at 0% -10%,#1f2a4d,transparent 60%),
-                  radial-gradient(800px 500px at 100% 0%,#2a1f4d,transparent 55%),var(--bg)}
-  header{max-width:1180px;margin:0 auto;padding:26px 20px 12px;display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+       background:var(--bg)}
+  header{max-width:1280px;margin:0 auto;padding:18px 20px 12px;display:flex;align-items:center;gap:12px 14px;flex-wrap:wrap}
   header .grow{flex:1}
   h1{margin:0;font-size:28px;letter-spacing:.3px}
   .sub{color:var(--muted);font-size:14px}
-  main{max-width:1180px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:1.5fr 1fr;gap:18px}
+  main{max-width:1280px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:16px;align-items:start}
+  .col{display:grid;gap:16px;min-width:0}
   @media(max-width:880px){main{grid-template-columns:1fr}}
-  .card{background:var(--card);border-radius:16px;padding:16px;box-shadow:0 10px 30px #0006;min-width:0}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;min-width:0}
   .card h3{margin:0 0 10px;font-size:13px;color:var(--muted);font-weight:600;letter-spacing:.5px;text-transform:uppercase}
-  .wide{grid-column:1/-1}
 
   .drop{border:2px dashed var(--line);border-radius:14px;padding:26px 16px;text-align:center;cursor:pointer;background:var(--card2);transition:all .25s ease}
   .drop:hover,.drop.over{border-color:var(--blue);background:#243149;transform:translateY(-2px)}
@@ -44,8 +45,8 @@
   .seg{display:flex;background:var(--card2);border-radius:12px;padding:4px;margin-bottom:12px}
   .seg button{flex:1;border:0;background:none;color:var(--muted);padding:10px;border-radius:9px;font-weight:600;cursor:pointer;transition:all .3s}
   .seg button.on{background:var(--blue);color:#fff;box-shadow:0 4px 14px #3b8ed055}
-  .panels{position:relative;height:430px;overflow:hidden}
-  .panel{position:absolute;inset:0;opacity:0;transform:translateX(100%);transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .35s}
+  .panels{display:grid;overflow:hidden}
+  .panel{grid-area:1/1;opacity:0;transform:translateX(100%);transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .35s}
   .panel.left{transform:translateX(-100%)}
   .panel.on{opacity:1;transform:none}
   label{display:block;font-size:13px;color:var(--muted);margin:12px 0 6px}
@@ -69,7 +70,7 @@
   body.konv #go:hover{background:var(--violetH)}
 
   .bar{height:12px;background:var(--card2);border-radius:999px;overflow:hidden;margin:6px 0 10px}
-  .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--green));transition:width .35s ease}
+  .bar i{display:block;height:100%;width:0;background:var(--blue);transition:width .35s ease}
   #status{font-size:14px;color:var(--muted)}
   #outs{display:flex;flex-direction:column;gap:8px;max-height:340px;overflow:auto}
   .out .name b{font-size:14px}
@@ -78,7 +79,7 @@
   #log{background:#111216;border-radius:12px;padding:12px;height:150px;overflow:auto;font:12px Consolas,monospace;color:#b8bcc8;white-space:pre-wrap}
 
   /* dialog alat */
-  dialog{background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:16px;width:min(680px,94vw);padding:0;box-shadow:0 20px 60px #000a}
+  dialog{background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:16px;width:min(760px,94vw);padding:0;box-shadow:0 20px 60px #000a}
   dialog::backdrop{background:#0009}
   .dhead{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;border-bottom:1px solid var(--line)}
   .dhead b{font-size:17px}
@@ -102,15 +103,20 @@
   <h1>Kompresor Pro</h1>
   <span class="sub">kompres • konversi • alat — berjalan sepenuhnya di browser</span>
   <span class="grow"></span>
-  <button class="btn ghost" id="openTools">🧰 Alat tambahan</button>
+  <nav class="pagenav" aria-label="Halaman">
+    <button class="btn ghost on" id="goKompres" aria-current="page">Kompresor</button>
+    <button class="btn ghost" id="goKuliah">Alat kuliah</button>
+  </nav>
+  <button class="btn ghost" id="openTools">Alat tambahan</button>
 </header>
 
-<main>
+<main id="pgKompres">
+<div class="col">
   <!-- FILE -->
   <section class="card">
     <h3>File</h3>
-    <div id="drop" class="drop">
-      <b>＋ Pilih atau seret file ke sini</b>
+    <div id="drop" class="drop" role="button" tabindex="0">
+      <b>Pilih atau seret file ke sini</b>
       <span>Gambar, PDF, PSD, AI, video, audio, dan file lain</span>
     </div>
     <input id="picker" type="file" multiple hidden />
@@ -120,6 +126,16 @@
     </div>
   </section>
 
+  <!-- HASIL -->
+  <section class="card">
+    <h3>Hasil</h3>
+    <div id="outs"><div class="empty">Belum ada hasil.</div></div>
+    <div id="zipWrap" style="display:none;margin-top:10px">
+      <button class="btn" id="zipAll">Unduh semua (ZIP)</button>
+    </div>
+  </section>
+</div>
+<div class="col">
   <!-- MODE & OPSI -->
   <section class="card">
     <h3>Mode</h3>
@@ -143,7 +159,6 @@
           <select id="unit" style="max-width:110px"><option>KB</option><option selected>MB</option></select>
         </div>
         <div class="hint">Kosongkan target untuk kompres maksimal. PDF dan desain diubah menjadi gambar per halaman, sehingga teks tidak bisa diseleksi lagi.</div>
-        <label class="check"><input type="checkbox" id="hashchk" /> Catat SHA-256 input di log CSV</label>
       </div>
 
       <div class="panel" id="pKonv">
@@ -170,23 +185,14 @@
         <div class="hint" id="est" style="white-space:pre-line"></div>
       </div>
     </div>
-    <button class="btn" id="go">▶  MULAI</button>
+    <button class="btn" id="go">Mulai</button>
   </section>
 
   <!-- PROGRES -->
-  <section class="card wide">
+  <section class="card">
     <h3>Progres</h3>
     <div class="bar"><i id="bar"></i></div>
     <div id="status">Siap.</div>
-  </section>
-
-  <!-- HASIL -->
-  <section class="card">
-    <h3>Hasil</h3>
-    <div id="outs"><div class="empty">Belum ada hasil.</div></div>
-    <div id="zipWrap" style="display:none;margin-top:10px">
-      <button class="btn" id="zipAll">⬇  Unduh semua (ZIP)</button>
-    </div>
   </section>
 
   <!-- LOG -->
@@ -194,6 +200,7 @@
     <h3>Log</h3>
     <div id="log"></div>
   </section>
+</div>
 </main>
 
 <!-- DIALOG ALAT TAMBAHAN -->
@@ -243,12 +250,1023 @@
   </section>
 </dialog>
 
+<section id="pgKuliah" hidden><div id="kuliahHost"></div></section>
+
+<template id="kuliahTpl">
+<style>
+  :host { display: block; --bg: #17181c; --card: #23242a; --text: #ececf1; --muted: #9698a6;
+    --card2: #2c2e36; --border: #3a3d48; --accent: #3b8ed0; --accent-soft: #1e3a5c; --danger: #e5484d; }
+  :host { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.55; min-height: 100vh; }
+  * { box-sizing: border-box; }
+  header { background: var(--card); border-bottom: 1px solid var(--border); padding: 14px 20px; }
+  header h1 { margin: 0; font-size: 1.3rem; }
+  header p { margin: 2px 0 0; color: var(--muted); font-size: .9rem; }
+  .wrap { max-width: 1280px; margin: 0 auto; padding: 0 20px 40px; }
+  nav { display: flex; gap: 4px; margin-top: 14px; border-bottom: 1px solid var(--border); flex-wrap: wrap; }
+  nav button {
+    background: none; border: 0; padding: 10px 14px; cursor: pointer; font: inherit; font-weight: 600;
+    color: var(--muted); border-bottom: 3px solid transparent; margin-bottom: -1px;
+  }
+  nav button.active { color: var(--accent); border-bottom-color: var(--accent); }
+  .panel { display: none; background: var(--card); border: 1px solid var(--border); border-top: 0; border-radius: 0 0 12px 12px; padding: 18px; }
+  .panel.active { display: block; }
+  h2 { font-size: 1.05rem; margin: 0 0 4px; }
+  h3 { font-size: .95rem; margin: 22px 0 6px; }
+  .sub { color: var(--muted); font-size: .9rem; margin: 0 0 16px; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .full { grid-column: 1 / -1; }
+  @media (max-width: 700px) { .grid { grid-template-columns: 1fr; } }
+  label { display: flex; flex-direction: column; font-size: .88rem; font-weight: 600; gap: 5px; }
+  input, select, textarea {
+    font: inherit; font-weight: 400; padding: 9px 11px; border: 1px solid var(--border);
+    border-radius: 8px; background: var(--card2); color: var(--text); width: 100%;
+  }
+  textarea { min-height: 120px; resize: vertical; font-family: ui-monospace, Consolas, monospace; font-size: .88rem; }
+  input:focus, select:focus, textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+  .hint { font-weight: 400; color: var(--muted); font-size: .8rem; }
+  .btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; align-items: center; }
+  button.primary { background: var(--accent); color: #fff; border: 0; padding: 10px 18px; border-radius: 8px; font: inherit; font-weight: 600; cursor: pointer; }
+  button.ghost { background: var(--card2); color: var(--text); border: 1px solid var(--border); padding: 9px 14px; border-radius: 8px; font: inherit; cursor: pointer; }
+  button.ghost:hover { border-color: var(--accent); color: var(--accent); }
+  button.danger { color: var(--danger); }
+  .preview { margin-top: 16px; padding: 14px 16px; background: var(--accent-soft); border-radius: 8px; min-height: 48px; font-size: .95rem; word-wrap: break-word; }
+  .refs { margin-top: 18px; display: grid; gap: 8px; }
+  .ref { display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; padding: 10px 12px; border: 1px solid var(--border); border-radius: 8px; font-size: .93rem; }
+  .ref button { flex-shrink: 0; }
+  .empty { color: var(--muted); font-style: italic; }
+  .output { white-space: pre-wrap; background: var(--card2); border: 1px solid var(--border); border-radius: 8px; padding: 14px; min-height: 90px; font-size: .95rem; }
+  .stats { display: flex; gap: 10px; flex-wrap: wrap; margin: 12px 0; }
+  .stat { background: var(--accent-soft); padding: 8px 12px; border-radius: 8px; font-size: .88rem; }
+  .stat b { font-size: 1.1rem; }
+  .toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin: 14px 0 6px; }
+  table { width: 100%; border-collapse: collapse; font-size: .9rem; margin-top: 8px; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); }
+  th { background: var(--card2); font-weight: 600; }
+  .tag { font-size: .75rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); }
+  .tag.str { background: #3a2c10; color: #f0b35a; }
+  .toast { position: fixed; left: 50%; bottom: 22px; transform: translate(-50%, 120px); background: var(--card2); color: var(--text); border: 1px solid var(--border); padding: 10px 18px; border-radius: 8px; font-size: .9rem; transition: transform .25s; }
+  .toast.show { transform: translate(-50%, 0); }
+  .row-slider { display: flex; align-items: center; gap: 10px; margin-top: 14px; }
+  .row-slider input { width: auto; flex: 1; }
+</style>
+
+<header>
+  <div class="wrap" style="padding:0">
+    <h1>Alat Bantu Kuliah</h1>
+    <p>Sitasi, ekspor ke Zotero, ringkasan teks, dan penyiapan data untuk SPSS. Data disimpan di browser Anda.</p>
+  </div>
+</header>
+
+<div class="wrap">
+  <nav>
+    <button class="tab active" data-tab="cite">Sitasi &amp; Zotero</button>
+    <button class="tab" data-tab="sum">Ringkasan Teks</button>
+    <button class="tab" data-tab="spss">Data untuk SPSS</button>
+  </nav>
+
+  <!-- ============ SITASI & ZOTERO ============ -->
+  <section class="panel active" id="panel-cite">
+    <h2>Buat sitasi APA 7</h2>
+    <p class="sub">Penulis: tulis "Belakang, Depan" (contoh: <i>Sugiyono, Dadang</i>). Beberapa penulis dipisah titik koma.</p>
+
+    <div class="grid">
+      <label>Jenis sumber
+        <select id="cType">
+          <option value="book">Buku</option>
+          <option value="journal">Jurnal</option>
+          <option value="web">Website</option>
+        </select>
+      </label>
+      <label>Tahun <span class="hint">kosongkan jika tidak ada</span>
+        <input id="cYear" placeholder="2024">
+      </label>
+      <label class="full">Penulis
+        <input id="cAuthor" placeholder="Sugiyono, Dadang; Lestari, Ayu">
+      </label>
+      <label class="full">Judul
+        <input id="cTitle" placeholder="Metode penelitian kuantitatif, kualitatif, dan R&amp;D">
+      </label>
+      <label id="fPublisher">Penerbit
+        <input id="cPublisher" placeholder="Alfabeta">
+      </label>
+      <label id="fJournal" style="display:none">Nama jurnal
+        <input id="cJournal" placeholder="Jurnal Pendidikan Indonesia">
+      </label>
+      <label id="fVol" style="display:none">Volume
+        <input id="cVol" placeholder="12">
+      </label>
+      <label id="fIssue" style="display:none">Nomor
+        <input id="cIssue" placeholder="2">
+      </label>
+      <label id="fPages" style="display:none">Halaman
+        <input id="cPages" placeholder="45–56">
+      </label>
+      <label class="full">URL / DOI <span class="hint">opsional</span>
+        <input id="cUrl" placeholder="https://doi.org/...">
+      </label>
+    </div>
+
+    <div class="btns">
+      <button class="primary" id="cAdd">Tambah ke daftar</button>
+      <button class="ghost" id="cClear">Kosongkan form</button>
+    </div>
+    <div class="preview" id="cPreview"></div>
+
+    <div class="refs">
+      <div class="toolbar">
+        <strong>Daftar pustaka <span id="refCount" class="hint"></span></strong>
+        <div class="btns" style="margin:0">
+          <button class="ghost" id="cSort">Urutkan A–Z</button>
+          <button class="ghost" id="cCopy">Salin teks</button>
+          <button class="ghost" id="cRis">Unduh RIS (Zotero)</button>
+          <button class="ghost" id="cBib">Unduh BibTeX</button>
+          <button class="ghost" id="cWord">Unduh Word (.doc)</button>
+          <button class="ghost danger" id="cWipe">Hapus semua</button>
+        </div>
+      </div>
+      <div id="refList"></div>
+    </div>
+
+    <h3>Impor ke Zotero</h3>
+    <p class="sub">Unduh file <b>RIS</b> lalu di Zotero pilih <i>File → Import</i> dan pilih file tersebut. Format BibTeX juga bisa dipakai di Zotero dan Mendeley. Setiap sumber akan masuk dengan jenis yang sesuai (buku, jurnal, atau web).</p>
+
+    <h3>Upload file daftar pustaka</h3>
+    <p class="sub">Punya file dari Zotero, Mendeley, atau tempat lain? Upload file <b>.ris</b> atau <b>.bib</b> di sini. Sumbernya langsung masuk ke daftar di atas.</p>
+    <input type="file" id="cFile" accept=".ris,.bib,.txt">
+
+    <h3>Upload skripsi lengkap</h3>
+    <p class="sub">Upload file skripsi (.pdf, .docx, atau .txt). Alat akan mencari bagian <b>Daftar Pustaka</b>, membaca setiap sumber, lalu menambahkannya ke daftar dalam urutan A–Z tanpa duplikat. Periksa hasilnya, karena pembacaan otomatis bisa keliru pada format yang tidak standar.</p>
+    <input type="file" id="skripsiFile" accept=".pdf,.docx,.txt">
+
+    <h3>Rapikan daftar yang sudah ada</h3>
+    <p class="sub">Tempel daftar pustaka, satu sumber per baris. Spasi dirapikan, duplikat dihapus, dan hasilnya diurutkan.</p>
+    <textarea id="tidyIn" placeholder="Tempel daftar pustaka di sini..."></textarea>
+    <div class="btns"><button class="primary" id="tidyBtn">Rapikan</button><button class="ghost" id="tidyCopy">Salin hasil</button></div>
+    <div class="output" id="tidyOut" style="margin-top:12px"></div>
+  </section>
+
+  <!-- ============ RINGKASAN ============ -->
+  <section class="panel" id="panel-sum">
+    <h2>Ringkasan otomatis</h2>
+    <p class="sub">Alat memilih kalimat yang paling banyak memuat kata kunci, lalu menyusunnya sesuai urutan asli. Hasilnya berupa kalimat dari teks Anda, bukan tulisan baru.</p>
+
+    <div class="btns" style="margin:0 0 12px">
+      <input type="file" id="sumFile" accept=".txt,.md,.pdf,.docx" style="width:auto">
+      <span class="hint">atau tempel teks langsung di bawah. Format .txt, .md, .pdf, dan .docx.</span>
+    </div>
+    <label>Teks yang akan diringkas
+      <textarea id="sumIn" style="min-height:200px; font-family:inherit" placeholder="Tempel artikel, bab, atau catatan kuliah di sini..."></textarea>
+    </label>
+
+    <div class="row-slider">
+      <span style="font-size:.9rem;font-weight:600">Jumlah kalimat: <span id="sumNVal">3</span></span>
+      <input type="range" id="sumN" min="1" max="10" value="3">
+    </div>
+
+    <div class="btns">
+      <button class="primary" id="sumBtn">Ringkas</button>
+      <button class="ghost" id="sumCopy">Salin ringkasan</button>
+    </div>
+
+    <div class="stats" id="sumStats"></div>
+    <div class="output" id="sumOut"></div>
+  </section>
+
+  <!-- ============ DATA SPSS ============ -->
+  <section class="panel" id="panel-spss">
+    <h2>Siapkan data untuk SPSS</h2>
+    <p class="sub">Tempel tabel data dari Excel atau Google Sheets. Baris pertama berisi nama variabel. Alat akan menghasilkan dua file: data bertab yang rapi, dan sintaks SPSS yang langsung membacanya dengan nama dan tipe variabel yang benar.</p>
+
+    <div class="btns" style="margin:0 0 12px">
+      <input type="file" id="spFile" accept=".csv,.tsv,.txt,.sav" style="width:auto">
+      <span class="hint">Format .csv, .tsv, atau .txt. File .sav dari SPSS: pilih File → Export → CSV dulu. Untuk Excel, simpan sebagai CSV UTF-8.</span>
+    </div>
+    <textarea id="spIn" rows="8" placeholder="nama  umur  jenis_kelamin  skor&#10;Ani  21  P  78&#10;Budi  23  L  85&#10;Citra  22  P  90"></textarea>
+
+    <div class="btns">
+      <button class="primary" id="spParse">Analisis tabel</button>
+      <button class="ghost" id="spSample">Isi contoh</button>
+    </div>
+
+    <div id="spResult" hidden>
+      <h3>Variabel terdeteksi</h3>
+      <div id="spVars"></div>
+      <div class="stats" id="spStats"></div>
+
+      <div class="btns">
+        <button class="primary" id="spDataDl">Unduh data (.txt)</button>
+        <button class="ghost" id="spSyntaxDl">Unduh sintaks SPSS (.sps)</button>
+      </div>
+      <p class="sub" style="margin-top:12px">Cara pakai: simpan kedua file di folder yang sama. Buka <i>import.sps</i> di SPSS lewat <i>File → Open → Syntax</i>, lalu klik <i>Run → All</i>. Data akan muncul di jendela Data View.</p>
+    </div>
+  </section>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+</template>
+
 <div class="toast" id="toast"></div>
 
 <!-- Library klasik (global: PDFLib, JSZip, agPsd) -->
 <script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/ag-psd@24.0.0/dist/bundle.js"></script>
+
+<script>
+// Logika Alat Bantu Kuliah. Dijalankan terhadap shadow root (root), jadi ID dan kelas tidak bentrok dengan kompresor.
+window.initKuliah = (root) => {
+  const $ = id => root.getElementById(id);
+  const ESC = s => s.replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+  let toastTimer;
+  function toast(msg) {
+    const t = $("toast");
+    t.textContent = msg;
+    t.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => t.classList.remove("show"), 2200);
+  }
+
+  function copy(text, okMsg) {
+    const fallback = () => {
+      const ta = document.createElement("textarea");
+      ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); toast(okMsg); } catch (e) { toast("Gagal menyalin. Salin manual."); }
+      ta.remove();
+    };
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(() => toast(okMsg), fallback);
+    } else fallback();
+  }
+
+  function download(name, text) {
+    const blob = new Blob([text], { type: "text/plain;charset=utf-8" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = name;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  }
+
+  // ---------- Tab ----------
+  root.querySelectorAll(".tab").forEach(btn => {
+    btn.onclick = () => {
+      root.querySelectorAll(".tab").forEach(b => b.classList.toggle("active", b === btn));
+      root.querySelectorAll(".panel").forEach(p => p.classList.toggle("active", p.id === "panel-" + btn.dataset.tab));
+    };
+  });
+
+  /* =========================================================
+     1. SITASI, DAFTAR PUSTAKA, EKSPOR ZOTERO
+     ========================================================= */
+  let refs = [];
+  try { refs = JSON.parse(localStorage.getItem("refs2") || "[]"); } catch (e) { refs = []; }
+  const saveRefs = () => { try { localStorage.setItem("refs2", JSON.stringify(refs)); } catch (e) {} };
+
+  const splitList = raw => raw.split(";").map(s => s.trim()).filter(Boolean);
+  const splitPages = p => p.split(/\s*[–-]\s*/).map(s => s.trim()).filter(Boolean);
+
+  function formatAuthor(name) {
+    name = name.trim();
+    if (!name.includes(",")) return name;
+    const [last, ...rest] = name.split(",");
+    const ini = rest.join(",").trim().split(/\s+/).map(p => p.replace(/\./g, "")).filter(Boolean)
+      .map(p => p[0].toUpperCase() + ".").join(" ");
+    return last.trim() + (ini ? ", " + ini : "");
+  }
+
+  function formatAuthorsAPA(raw) {
+    const list = splitList(raw).map(formatAuthor);
+    if (!list.length) return "";
+    if (list.length === 1) return list[0];
+    return list.slice(0, -1).join(", ") + ", & " + list[list.length - 1];
+  }
+
+  function buildAPA(d) {
+    const au = formatAuthorsAPA(d.author) || d.title;
+    const yr = d.year.trim() || "n.d.";
+    const title = d.title.trim().replace(/\.$/, "");
+    const url = d.url.trim();
+    let parts;
+    if (d.type === "journal") {
+      const vol = d.vol.trim() ? `, <i>${ESC(d.vol.trim())}</i>` : "";
+      const iss = d.issue.trim() ? `(${ESC(d.issue.trim())})` : "";
+      const pg = d.pages.trim() ? `, ${ESC(d.pages.trim())}` : "";
+      parts = [`${au} (${yr}).`, `${ESC(title)}.`, `<i>${ESC(d.journal.trim())}</i>${vol}${iss}${pg}.`, ESC(url)];
+    } else {
+      parts = [`${au} (${yr}).`, `<i>${ESC(title)}</i>.`, d.publisher.trim() ? ESC(d.publisher.trim()) + "." : "", ESC(url)];
+    }
+    return parts.filter(Boolean).join(" ").replace(/\s+\./g, ".").trim();
+  }
+
+  const plain = html => html.replace(/<[^>]+>/g, "").replace(/&amp;/g, "&").replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;/g, "'");
+
+  function readForm() {
+    return {
+      type: $("cType").value,
+      author: $("cAuthor").value,
+      year: $("cYear").value,
+      title: $("cTitle").value,
+      publisher: $("cPublisher").value,
+      journal: $("cJournal").value,
+      vol: $("cVol").value,
+      issue: $("cIssue").value,
+      pages: $("cPages").value,
+      url: $("cUrl").value
+    };
+  }
+
+  function updateFields() {
+    const t = $("cType").value;
+    const isJournal = t === "journal";
+    ["fJournal", "fVol", "fIssue", "fPages"].forEach(id => $(id).style.display = isJournal ? "flex" : "none");
+    $("fPublisher").style.display = isJournal ? "none" : "flex";
+    $("fPublisher").firstChild.textContent = t === "web" ? "Nama situs " : "Penerbit ";
+    updatePreview();
+  }
+
+  function updatePreview() {
+    const d = readForm();
+    if (!d.author.trim() || !d.title.trim()) {
+      $("cPreview").innerHTML = '<span class="empty">Pratinjau muncul setelah penulis dan judul diisi.</span>';
+      return;
+    }
+    $("cPreview").innerHTML = buildAPA(d);
+  }
+
+  function renderRefs() {
+    $("refCount").textContent = refs.length ? `(${refs.length})` : "";
+    const list = $("refList");
+    list.replaceChildren();
+    if (!refs.length) {
+      const p = document.createElement("p");
+      p.className = "empty";
+      p.textContent = "Belum ada sumber. Isi form di atas lalu klik Tambah.";
+      list.appendChild(p);
+      return;
+    }
+    refs.forEach((r, i) => {
+      const row = document.createElement("div");
+      row.className = "ref";
+      const txt = document.createElement("div");
+      txt.innerHTML = buildAPA(r);
+      const del = document.createElement("button");
+      del.className = "ghost danger";
+      del.textContent = "Hapus";
+      del.onclick = () => { refs.splice(i, 1); saveRefs(); renderRefs(); };
+      row.append(txt, del);
+      list.appendChild(row);
+    });
+  }
+
+  ["cType", "cYear", "cAuthor", "cTitle", "cPublisher", "cJournal", "cVol", "cIssue", "cPages", "cUrl"]
+    .forEach(id => $(id).addEventListener("input", updateFields));
+  $("cType").addEventListener("change", updateFields);
+
+  $("cAdd").onclick = () => {
+    const d = readForm();
+    if (!d.author.trim() || !d.title.trim()) { toast("Penulis dan judul wajib diisi."); return; }
+    refs.push(d);
+    saveRefs();
+    renderRefs();
+    toast("Ditambahkan ke daftar.");
+  };
+
+  $("cClear").onclick = () => {
+    ["cYear", "cAuthor", "cTitle", "cPublisher", "cJournal", "cVol", "cIssue", "cPages", "cUrl"]
+      .forEach(id => $(id).value = "");
+    updateFields();
+  };
+
+  $("cSort").onclick = () => {
+    refs.sort((a, b) => plain(buildAPA(a)).localeCompare(plain(buildAPA(b)), "id"));
+    saveRefs(); renderRefs(); toast("Diurutkan A–Z.");
+  };
+
+  $("cCopy").onclick = () => {
+    if (!refs.length) { toast("Daftar masih kosong."); return; }
+    copy(refs.map(r => plain(buildAPA(r))).join("\n\n"), "Daftar pustaka disalin.");
+  };
+
+  $("cWipe").onclick = () => {
+    if (!refs.length || !confirm("Hapus seluruh daftar pustaka?")) return;
+    refs = []; saveRefs(); renderRefs();
+  };
+
+  // ----- RIS (Zotero, Mendeley, EndNote) -----
+  function toRIS(r) {
+    const ty = r.type === "book" ? "BOOK" : r.type === "journal" ? "JOUR" : "ELEC";
+    const L = [`TY  - ${ty}`];
+    splitList(r.author).forEach(a => L.push(`AU  - ${a}`));
+    if (r.year.trim()) L.push(`PY  - ${r.year.trim()}`);
+    L.push(`TI  - ${r.title.trim()}`);
+    if (r.type === "journal") {
+      L.push(`T2  - ${r.journal.trim()}`);
+      if (r.vol.trim()) L.push(`VL  - ${r.vol.trim()}`);
+      if (r.issue.trim()) L.push(`IS  - ${r.issue.trim()}`);
+      const pg = splitPages(r.pages);
+      if (pg[0]) L.push(`SP  - ${pg[0]}`);
+      if (pg[1]) L.push(`EP  - ${pg[1]}`);
+    } else if (r.type === "book") {
+      if (r.publisher.trim()) L.push(`PB  - ${r.publisher.trim()}`);
+    } else if (r.publisher.trim()) {
+      L.push(`T2  - ${r.publisher.trim()}`);
+    }
+    if (r.url.trim()) L.push(`UR  - ${r.url.trim()}`);
+    L.push("ER  - ");
+    return L.join("\n");
+  }
+
+  // ----- BibTeX -----
+  const tex = s => s.replace(/([&%$#_])/g, "\\$1");
+
+  function bibAuthors(raw) {
+    return splitList(raw).map(a => a.includes(",") ? a : `{${a}}`).join(" and ");
+  }
+
+  function toBib(refsList) {
+    const used = new Map();
+    return refsList.map(r => {
+      const first = (splitList(r.author)[0] || "ref").split(",")[0].replace(/[^\p{L}\p{N}]/gu, "").toLowerCase() || "ref";
+      const base = first + (r.year.trim() || "nd");
+      const n = (used.get(base) || 0) + 1;
+      used.set(base, n);
+      const key = n > 1 ? base + n : base;
+
+      const f = [];
+      f.push(`  author = {${tex(bibAuthors(r.author))}}`);
+      f.push(`  title = {{${tex(r.title.trim())}}}`);
+      let type;
+      if (r.type === "journal") {
+        type = "article";
+        f.push(`  journal = {${tex(r.journal.trim())}}`);
+        if (r.vol.trim()) f.push(`  volume = {${tex(r.vol.trim())}}`);
+        if (r.issue.trim()) f.push(`  number = {${tex(r.issue.trim())}}`);
+        if (r.pages.trim()) f.push(`  pages = {${tex(splitPages(r.pages).join("--"))}}`);
+      } else if (r.type === "book") {
+        type = "book";
+        if (r.publisher.trim()) f.push(`  publisher = {${tex(r.publisher.trim())}}`);
+      } else {
+        type = "misc";
+        if (r.publisher.trim()) f.push(`  howpublished = {${tex(r.publisher.trim())}}`);
+      }
+      if (r.year.trim()) f.push(`  year = {${r.year.trim()}}`);
+      if (r.url.trim()) f.push(`  url = {${r.url.trim()}}`);
+      return `@${type}{${key},\n${f.join(",\n")}\n}`;
+    }).join("\n\n");
+  }
+
+  function requireRefs() {
+    if (!refs.length) { toast("Tambahkan sumber dulu."); return false; }
+    return true;
+  }
+
+  $("cRis").onclick = () => {
+    if (!requireRefs()) return;
+    download("daftar-pustaka.ris", refs.map(toRIS).join("\n\n") + "\n");
+    toast("File RIS diunduh. Impor lewat Zotero: File → Import.");
+  };
+
+  $("cBib").onclick = () => {
+    if (!requireRefs()) return;
+    download("daftar-pustaka.bib", toBib(refs) + "\n");
+    toast("File BibTeX diunduh.");
+  };
+
+  // ----- Rapikan daftar yang sudah ada -----
+  $("tidyBtn").onclick = () => {
+    const lines = $("tidyIn").value.split(/\r?\n/).map(l => l.replace(/\s+/g, " ").trim()).filter(Boolean);
+    const unique = [...new Set(lines)].sort((a, b) => a.localeCompare(b, "id"));
+    $("tidyOut").textContent = unique.join("\n\n");
+    toast(`${unique.length} sumber. ${lines.length - unique.length} duplikat dihapus.`);
+  };
+  $("tidyCopy").onclick = () => {
+    const t = $("tidyOut").textContent;
+    if (!t) { toast("Belum ada hasil."); return; }
+    copy(t, "Hasil rapi disalin.");
+  };
+
+  renderRefs();
+  updateFields();
+
+  /* =========================================================
+     2. RINGKASAN EKSTRAKTIF
+     ========================================================= */
+  const STOP = new Set((
+    "yang dan di ke dari itu ini dengan untuk pada adalah akan dalam oleh atau juga tidak " +
+    "bisa sudah telah saya kami kita mereka dia ia se sebagai karena agar serta saat ketika " +
+    "dapat lebih sangat hanya para tersebut bagi kepada tentang secara ada suatu sebuah " +
+    "the a an of to in and or is are for on with as by it that this be"
+  ).split(" "));
+
+  const splitSentences = text => text.split(/(?<=[.!?])\s+|\n+/).map(s => s.trim()).filter(Boolean);
+  const wordsOf = s => s.toLowerCase().split(/[^\p{L}\p{N}]+/u).filter(w => w.length > 2 && !STOP.has(w));
+  const countWords = s => (s.trim() ? s.trim().split(/\s+/).length : 0);
+
+  function summarize(text, n) {
+    const sents = splitSentences(text);
+    if (sents.length <= n) return { result: sents.join(" "), sents };
+    const freq = new Map();
+    sents.forEach(s => wordsOf(s).forEach(w => freq.set(w, (freq.get(w) || 0) + 1)));
+    const max = Math.max(...freq.values(), 1);
+    const scored = sents.map((s, i) => {
+      const ws = wordsOf(s);
+      const score = ws.length ? ws.reduce((a, w) => a + freq.get(w) / max, 0) / Math.sqrt(ws.length) : 0;
+      return { i, score };
+    });
+    const picked = scored.sort((a, b) => b.score - a.score).slice(0, n).map(x => x.i).sort((a, b) => a - b);
+    return { result: picked.map(i => sents[i]).join(" "), sents };
+  }
+
+  $("sumN").oninput = () => $("sumNVal").textContent = $("sumN").value;
+
+  $("sumBtn").onclick = () => {
+    const text = $("sumIn").value.trim();
+    if (!text) { toast("Tempel teks terlebih dahulu."); return; }
+    const { result, sents } = summarize(text, Number($("sumN").value));
+    $("sumOut").textContent = result;
+    const before = countWords(text), after = countWords(result);
+    const cut = before ? Math.round((1 - after / before) * 100) : 0;
+    $("sumStats").innerHTML =
+      `<div class="stat">Kalimat asli <b>${sents.length}</b></div>` +
+      `<div class="stat">Kata asli <b>${before}</b></div>` +
+      `<div class="stat">Kata ringkasan <b>${after}</b></div>` +
+      `<div class="stat">Dipangkas <b>${cut}%</b></div>`;
+  };
+
+  $("sumCopy").onclick = () => {
+    const t = $("sumOut").textContent;
+    if (!t) { toast("Belum ada ringkasan."); return; }
+    copy(t, "Ringkasan disalin.");
+  };
+
+  /* =========================================================
+     3. DATA UNTUK SPSS
+     ========================================================= */
+  let parsed = null;
+
+  const SAMPLE =
+`nama\tumur\tjenis_kelamin\tskor
+Ani\t21\tP\t78
+Budi\t23\tL\t85,5
+Citra\t22\tP\t90
+Dedi\t\tL\t72`;
+
+  $("spSample").onclick = () => { $("spIn").value = SAMPLE; };
+
+  function detectDelimiter(line) {
+    if (line.includes("\t")) return "\t";
+    if (line.includes(";")) return ";";
+    return ",";
+  }
+
+  function parseTable(raw) {
+    const lines = raw.replace(/\r/g, "").split("\n").filter(l => l.trim() !== "");
+    if (lines.length < 2) throw new Error("Butuh minimal satu baris header dan satu baris data.");
+    const delim = detectDelimiter(lines[0]);
+    const rows = lines.map(l => l.split(delim).map(c => c.trim().replace(/^"(.*)"$/, "$1")));
+    const ncol = Math.max(...rows.map(r => r.length));
+    rows.forEach(r => { while (r.length < ncol) r.push(""); });
+    return { header: rows[0], body: rows.slice(1) };
+  }
+
+  // Nama variabel SPSS: huruf di awal, hanya huruf/angka/garis bawah, maks 64 karakter, unik
+  function spssName(h, i, used) {
+    let n = h.replace(/[^\p{L}\p{N}_]/gu, "_").replace(/^_+|_+$/g, "");
+    if (!n) n = "var" + (i + 1);
+    if (!/^\p{L}/u.test(n)) n = "v" + n;
+    n = n.slice(0, 64);
+    const base = n;
+    let k = 2;
+    while (used.has(n.toLowerCase())) n = base + "_" + (k++);
+    used.add(n.toLowerCase());
+    return n;
+  }
+
+  const isNumeric = v => /^-?\d+([.,]\d+)?$/.test(v);
+
+  function analyze(raw) {
+    const { header, body } = parseTable(raw);
+    const used = new Set();
+    const cols = header.map((h, c) => {
+      const values = body.map(r => r[c]);
+      const nonEmpty = values.filter(v => v !== "");
+      const numeric = nonEmpty.length > 0 && nonEmpty.every(isNumeric);
+      const name = spssName(h || "", c, used);
+      if (numeric) {
+        const norm = values.map(v => v === "" ? "" : v.replace(",", "."));
+        const decimals = Math.max(0, ...norm.map(v => (v.split(".")[1] || "").length));
+        const width = Math.max(...norm.map(v => v.length), decimals + 2, 1) + 1;
+        return { orig: h, name, type: "numeric", width, decimals, values: norm };
+      }
+      const width = Math.min(255, Math.max(1, ...values.map(v => v.length)));
+      return { orig: h, name, type: "string", width, decimals: 0, values };
+    });
+    return { cols, nrows: body.length };
+  }
+
+  function buildDataFile(a) {
+    const header = a.cols.map(c => c.name).join("\t");
+    const rows = Array.from({ length: a.nrows }, (_, r) =>
+      a.cols.map(c => (c.values[r] ?? "").replace(/[\t\r\n]/g, " ")).join("\t"));
+    return [header, ...rows].join("\n") + "\n";
+  }
+
+  function buildSyntax(a) {
+    const vars = a.cols.map(c => {
+      if (c.type === "numeric") {
+        const dec = c.decimals ? `.${c.decimals}` : ".0";
+        return `  ${c.name} F${c.width}${dec}`;
+      }
+      return `  ${c.name} A${c.width}`;
+    }).join("\n");
+    return [
+      "* Sintaks impor data dari Alat Bantu Kuliah.",
+      "* Simpan file ini bersama data.txt dalam satu folder, lalu jalankan di SPSS (Run > All).",
+      "* Jika nama file berbeda, ubah bagian /FILE di bawah.",
+      "",
+      "GET DATA",
+      "  /TYPE=TXT",
+      "  /FILE='data.txt'",
+      "  /ENCODING='UTF8'",
+      "  /DELCASE=LINE",
+      "  /DELIMITERS=\"\\t\"",
+      "  /ARRANGEMENT=DELIMITED",
+      "  /FIRSTCASE=2",
+      "  /IMPORTCASE=ALL",
+      "  /VARIABLES=",
+      vars + ".",
+      "",
+      "CACHE.",
+      "EXECUTE."
+    ].join("\n") + "\n";
+  }
+
+  $("spParse").onclick = () => {
+    try {
+      parsed = analyze($("spIn").value.trim());
+    } catch (e) {
+      toast(e.message);
+      return;
+    }
+    $("spResult").hidden = false;
+
+    const rows = parsed.cols.map(c => `
+      <tr>
+        <td><code>${ESC(c.name)}</code>${c.orig !== c.name ? ` <span class="hint">(dari "${ESC(c.orig || "")}")</span>` : ""}</td>
+        <td><span class="tag ${c.type === "string" ? "str" : ""}">${c.type === "numeric" ? "Numerik" : "Teks"}</span></td>
+        <td>${c.type === "numeric" ? `F${c.width}.${c.decimals}` : `A${c.width}`}</td>
+        <td>${c.values.filter(v => v === "").length}</td>
+      </tr>`).join("");
+    $("spVars").innerHTML = `
+      <table>
+        <thead><tr><th>Nama variabel</th><th>Tipe</th><th>Format SPSS</th><th>Nilai kosong</th></tr></thead>
+        <tbody>${rows}</tbody>
+      </table>`;
+    $("spStats").innerHTML =
+      `<div class="stat">Variabel <b>${parsed.cols.length}</b></div>` +
+      `<div class="stat">Kasus (baris) <b>${parsed.nrows}</b></div>` +
+      `<div class="stat">Numerik <b>${parsed.cols.filter(c => c.type === "numeric").length}</b></div>` +
+      `<div class="stat">Teks <b>${parsed.cols.filter(c => c.type === "string").length}</b></div>`;
+    toast("Tabel dianalisis.");
+  };
+
+  $("spDataDl").onclick = () => {
+    if (!parsed) return;
+    download("data.txt", buildDataFile(parsed));
+  };
+
+  $("spSyntaxDl").onclick = () => {
+    if (!parsed) return;
+    download("import.sps", buildSyntax(parsed));
+  };
+
+  // ================= UPLOAD FILE =================
+  const MAX_BYTES = 20 * 1024 * 1024;
+
+  function readText(file, cb) {
+    if (file.size > MAX_BYTES) { toast("File terlalu besar (maks 5 MB)."); return; }
+    const reader = new FileReader();
+    reader.onload = () => cb(String(reader.result).replace(/^\uFEFF/, ""));
+    reader.onerror = () => toast("Gagal membaca file.");
+    reader.readAsText(file, "UTF-8");
+  }
+
+  // ----- Parser RIS -----
+  function parseRIS(text) {
+    const out = [];
+    let cur = null;
+    text.replace(/\r/g, "").split("\n").forEach(line => {
+      const m = line.match(/^([A-Z][A-Z0-9])  - ?(.*)$/);
+      if (!m) return;
+      const tag = m[1], val = m[2].trim();
+      if (tag === "TY") {
+        cur = { type: val === "BOOK" ? "book" : val === "JOUR" ? "journal" : "web",
+                author: "", year: "", title: "", publisher: "", journal: "", vol: "", issue: "",
+                pages: "", url: "", sp: "", ep: "" };
+        return;
+      }
+      if (!cur) return;
+      if (tag === "ER") { out.push(cur); cur = null; return; }
+      if (!val) return;
+      if (tag === "AU" || tag === "A1") cur.author = cur.author ? cur.author + "; " + val : val;
+      else if (tag === "PY" || tag === "Y1") cur.year = val.slice(0, 4);
+      else if (tag === "TI" || tag === "T1") cur.title = val;
+      else if (tag === "T2" || tag === "JO") { if (cur.type === "journal") cur.journal = val; else cur.publisher = cur.publisher || val; }
+      else if (tag === "PB") cur.publisher = val;
+      else if (tag === "VL") cur.vol = val;
+      else if (tag === "IS") cur.issue = val;
+      else if (tag === "SP") cur.sp = val;
+      else if (tag === "EP") cur.ep = val;
+      else if (tag === "UR") cur.url = val;
+    });
+    if (cur) out.push(cur);
+    return out.map(r => {
+      r.pages = r.sp ? (r.ep ? `${r.sp}–${r.ep}` : r.sp) : "";
+      delete r.sp; delete r.ep;
+      return r;
+    });
+  }
+
+  // ----- Parser BibTeX (sederhana, cukup untuk hasil ekspor Zotero/Mendeley) -----
+  function parseBib(text) {
+    const out = [];
+    const entries = text.split(/(?=@\w+\s*\{)/).filter(e => /^@\w+\s*\{/.test(e));
+    entries.forEach(e => {
+      const type = e.match(/^@(\w+)/)[1].toLowerCase();
+      const fields = {};
+      const re = /(\w+)\s*=\s*(\{(?:[^{}]|\{[^{}]*\})*\}|"[^"]*"|\d+)/g;
+      let m;
+      while ((m = re.exec(e))) {
+        let v = m[2];
+        if (v.startsWith("{") || v.startsWith('"')) v = v.slice(1, -1);
+        fields[m[1].toLowerCase()] = v.replace(/[{}]/g, "").replace(/\\([&%$#_])/g, "$1").replace(/\s+/g, " ").trim();
+      }
+      const kind = type === "article" ? "journal" : type === "book" ? "book" : "web";
+      out.push({
+        type: kind,
+        author: (fields.author || "").split(/\s+and\s+/i).join("; "),
+        year: (fields.year || "").slice(0, 4),
+        title: fields.title || "",
+        publisher: fields.publisher || fields.howpublished || "",
+        journal: fields.journal || "",
+        vol: fields.volume || "",
+        issue: fields.number || "",
+        pages: (fields.pages || "").replace(/--/g, "–"),
+        url: fields.url || ""
+      });
+    });
+    return out;
+  }
+
+  $("cFile").onchange = e => {
+    const f = e.target.files[0];
+    if (!f) return;
+    readText(f, t => {
+      let list = [];
+      try {
+        list = /^TY  - /m.test(t) ? parseRIS(t) : /@\w+\s*\{/.test(t) ? parseBib(t) : [];
+      } catch (err) { list = []; }
+      if (!list.length) {
+        toast("Tidak ada sumber terbaca. Pastikan file berformat RIS atau BibTeX.");
+      } else {
+        refs.push(...list);
+        saveRefs();
+        renderRefs();
+        toast(`${list.length} sumber diimpor.`);
+      }
+    });
+    e.target.value = "";
+  };
+
+  // ----- Pembaca file umum (pdf, docx, txt, md) -----
+  const loaded = {};
+  function loadScript(url) {
+    if (!loaded[url]) {
+      loaded[url] = new Promise((res, rej) => {
+        const sc = document.createElement("script");
+        sc.src = url;
+        sc.onload = res;
+        sc.onerror = () => rej(new Error("Gagal memuat pustaka pembaca file. Periksa koneksi internet."));
+        document.head.appendChild(sc);
+      });
+    }
+    return loaded[url];
+  }
+
+  function readBuffer(file) {
+    return new Promise((res, rej) => {
+      if (file.size > MAX_BYTES) return rej(new Error("File terlalu besar (maks 20 MB)."));
+      const r = new FileReader();
+      r.onload = () => res(r.result);
+      r.onerror = () => rej(new Error("Gagal membaca file."));
+      r.readAsArrayBuffer(file);
+    });
+  }
+
+  function readPlain(file) {
+    return new Promise((res, rej) => {
+      if (file.size > MAX_BYTES) return rej(new Error("File terlalu besar (maks 20 MB)."));
+      const r = new FileReader();
+      r.onload = () => res(String(r.result).replace(/^\uFEFF/, ""));
+      r.onerror = () => rej(new Error("Gagal membaca file."));
+      r.readAsText(file, "UTF-8");
+    });
+  }
+
+  async function extractText(file) {
+    const name = file.name.toLowerCase();
+    if (/\.(txt|md|csv|tsv)$/.test(name)) return readPlain(file);
+
+    if (name.endsWith(".pdf")) {
+      const buf = await readBuffer(file);
+      const base = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/";
+      await loadScript(base + "pdf.min.js");
+      const lib = window.pdfjsLib;
+      lib.GlobalWorkerOptions.workerSrc = base + "pdf.worker.min.js";
+      const pdf = await lib.getDocument({ data: buf }).promise;
+      let out = "";
+      for (let p = 1; p <= pdf.numPages; p++) {
+        const page = await pdf.getPage(p);
+        const tc = await page.getTextContent();
+        let line = "";
+        tc.items.forEach(it => {
+          line += it.str;
+          if (it.hasEOL) { out += line + "\n"; line = ""; }
+        });
+        out += line + "\n\n";
+      }
+      if (!out.replace(/\s/g, "")) throw new Error("PDF tidak memiliki teks (kemungkinan hasil scan). Gunakan PDF yang bisa diseleksi teksnya.");
+      return out;
+    }
+
+    if (name.endsWith(".docx")) {
+      const buf = await readBuffer(file);
+      await loadScript("https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js");
+      const r = await window.mammoth.extractRawText({ arrayBuffer: buf });
+      return r.value;
+    }
+
+    if (name.endsWith(".doc")) throw new Error("Format .doc (Word lama) belum didukung. Simpan ulang sebagai .docx.");
+    throw new Error("Format belum didukung. Gunakan .pdf, .docx, .txt, atau .md.");
+  }
+
+  // ----- Ringkasan: langsung isi kolom teks -----
+  $("sumFile").onchange = async e => {
+    const f = e.target.files[0];
+    e.target.value = "";
+    if (!f) return;
+    toast("Membaca file...");
+    try {
+      $("sumIn").value = (await extractText(f)).trim();
+      toast("Teks dimuat. Atur jumlah kalimat lalu klik Ringkas.");
+    } catch (err) {
+      toast(err.message);
+    }
+  };
+
+  // ----- Skripsi: cari Daftar Pustaka, pisahkan sumber, tambahkan ke daftar -----
+  const HEAD_RE = /^\s*(daftar\s+pustaka|daftar\s+referensi|references|bibliography)\s*$/i;
+
+  function findReferences(text) {
+    const lines = text.split(/\r?\n/);
+    let start = -1;
+    lines.forEach((l, i) => { if (HEAD_RE.test(l)) start = i; }); // pakai kemunculan terakhir (bukan daftar isi)
+    if (start < 0) return null;
+    let end = lines.length;
+    for (let i = start + 1; i < lines.length; i++) {
+      if (/^\s*(lampiran|lampiran-lampiran|appendix|riwayat hidup)\s*$/i.test(lines[i])) { end = i; break; }
+    }
+    return lines.slice(start + 1, end);
+  }
+
+  // Sumber baru dimulai dengan pola "Belakang, X." di awal baris
+  const ENTRY_START = /^[A-ZÀ-Ý][A-Za-zÀ-ÿ'’\- ]+,\s*([A-Z]\.|[A-Z][a-z]+)/;
+
+  function splitEntries(lines) {
+    const entries = [];
+    let cur = "";
+    lines.forEach(raw => {
+      const l = raw.replace(/\s+/g, " ").trim();
+      if (!l) { if (cur) { entries.push(cur); cur = ""; } return; }
+      if (ENTRY_START.test(l) && cur) { entries.push(cur); cur = l; }
+      else cur = cur ? cur + " " + l : l;
+    });
+    if (cur) entries.push(cur);
+    return entries.filter(e => e.length > 20);
+  }
+
+  function parseEntry(e) {
+    const r = { type: "book", author: "", year: "", title: "", publisher: "", journal: "", vol: "", issue: "", pages: "", url: "" };
+    const um = e.match(/(?:https?:\/\/|doi\.org\/)\S+/i);
+    if (um) r.url = um[0].replace(/[.,;]+$/, "");
+    let rest = e.replace(/(?:https?:\/\/|doi\.org\/)\S+/gi, "").replace(/\bdiakses\b[^.]*\.?/i, "").trim();
+
+    const ym = rest.match(/\((\d{4}[a-z]?|n\.d\.)\)/) || rest.match(/\b((?:19|20)\d{2})\b/);
+    if (ym) {
+      r.year = ym[1].replace(/[a-z]$/, "").replace("n.d.", "");
+      r.author = rest.slice(0, ym.index).trim().replace(/[.\s]+$/, "");
+      rest = rest.slice(ym.index + ym[0].length).replace(/^[.\s)]+/, "");
+    }
+    r.author = r.author.replace(/,?\s*&\s*/g, "; ").replace(/\.,\s+(?=[A-ZÀ-Ý])/g, ".; ");
+
+    const parts = rest.split(/\.\s+/).map(p => p.trim().replace(/\.$/, "")).filter(Boolean);
+    if (parts[0]) r.title = parts[0];
+    if (parts[1]) {
+      const vm = parts[1].match(/^(.*?),?\s*(\d+)\s*(?:\((\w+)\))?\s*,?\s*(\d+\s*[–-]\s*\d+)?$/);
+      if (vm && /[A-Za-z]{3,}/.test(vm[1])) {
+        r.type = "journal";
+        r.journal = vm[1].replace(/,$/, "").trim();
+        r.vol = vm[2];
+        r.issue = vm[3] || "";
+        r.pages = (vm[4] || "").replace(/\s+/g, "").replace(/-/g, "–");
+      } else {
+        r.publisher = parts[1].replace(/,$/, "");
+      }
+    }
+    if (r.type !== "journal") r.type = r.url && !r.publisher ? "web" : "book";
+    return r;
+  }
+
+  $("skripsiFile").onchange = async e => {
+    const f = e.target.files[0];
+    e.target.value = "";
+    if (!f) return;
+    toast("Membaca skripsi. File besar bisa butuh beberapa detik...");
+    try {
+      const text = await extractText(f);
+      const lines = findReferences(text);
+      if (!lines) { toast("Bagian 'Daftar Pustaka' tidak ditemukan pada file ini."); return; }
+      const entries = splitEntries(lines);
+      if (!entries.length) { toast("Tidak ada sumber yang terbaca di Daftar Pustaka."); return; }
+
+      const before = refs.length;
+      entries.map(parseEntry).forEach(r => {
+        const key = plain(buildAPA(r));
+        if (!refs.some(x => plain(buildAPA(x)) === key)) refs.push(r);
+      });
+      refs.sort((a, b) => plain(buildAPA(a)).localeCompare(plain(buildAPA(b)), "id"));
+      saveRefs();
+      renderRefs();
+      toast(`${refs.length - before} sumber ditambahkan dan diurutkan. Periksa hasilnya.`);
+    } catch (err) {
+      toast(err.message);
+    }
+  };
+
+  // ----- Unduh Word (.doc) dengan format daftar pustaka -----
+  function downloadType(name, text, mime) {
+    const blob = new Blob([text], { type: mime + ";charset=utf-8" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = name;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  }
+
+  function toWordDoc(list) {
+    const items = list.map(r => `<p class="ref">${buildAPA(r)}</p>`).join("\n");
+    return `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40">
+<head><meta charset="utf-8"><title>Daftar Pustaka</title>
+<style>
+  body { font-family: "Times New Roman", serif; font-size: 12pt; }
+  h1 { text-align: center; font-size: 14pt; font-weight: bold; margin-bottom: 24pt; }
+  p.ref { margin: 0 0 12pt 0; padding-left: 36pt; text-indent: -36pt; line-height: 1.5; text-align: left; }
+</style></head>
+<body><h1>DAFTAR PUSTAKA</h1>
+${items}
+</body></html>`;
+  }
+
+  $("cWord").onclick = () => {
+    if (!requireRefs()) return;
+    const sorted = [...refs].sort((a, b) => plain(buildAPA(a)).localeCompare(plain(buildAPA(b)), "id"));
+    downloadType("daftar-pustaka.doc", toWordDoc(sorted), "application/msword");
+    toast("File Word diunduh. Untuk PDF, buka di Word lalu simpan sebagai PDF.");
+  };
+
+  // ----- Data SPSS -----
+  $("spFile").onchange = e => {
+    const f = e.target.files[0];
+    e.target.value = "";
+    if (!f) return;
+    if (f.name.toLowerCase().endsWith(".sav")) {
+      toast("File .sav belum bisa dibaca langsung. Di SPSS pilih File → Export → CSV, lalu upload file CSV-nya.");
+      return;
+    }
+    readPlain(f).then(t => {
+      $("spIn").value = t;
+      $("spParse").click();
+    }).catch(err => toast(err.message));
+  };
+
+  // Nilai awal contoh agar langsung terlihat cara kerjanya
+  $("spIn").value = SAMPLE;
+  $("spParse").click();
+};
+</script>
 
 <script type="module">
 import * as pdfjsLib from 'https://cdn.jsdelivr.net/npm/pdfjs-dist@4.4.168/build/pdf.min.mjs';
@@ -346,11 +1364,6 @@ async function sha256(file) {
   return [...new Uint8Array(d)].map((b) => b.toString(16).padStart(2, '0')).join('');
 }
 
-function csvCell(v) {
-  const s = String(v ?? '');
-  return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
-}
-
 function fmtName(pat, n, nama) {
   return pat
     .replace(/\{n(?::0(\d)d)?\}/g, (_, w) => String(n).padStart(+w || 1, '0'))
@@ -410,6 +1423,8 @@ function setMode(m) {
   document.body.classList.toggle('konv', konv);
   $('#mKompres').classList.toggle('on', !konv);
   $('#mKonv').classList.toggle('on', konv);
+  $('#mKompres').setAttribute('aria-pressed', String(!konv));
+  $('#mKonv').setAttribute('aria-pressed', String(konv));
   $('#pKompres').classList.toggle('on', !konv);
   $('#pKompres').classList.toggle('left', konv);
   $('#pKonv').classList.toggle('on', konv);
@@ -736,7 +1751,6 @@ async function start() {
   if (!items.length) return toast('Tambahkan file dulu.');
   let o;
   try { o = readOpts(); } catch (e) { return toast(e.message); }
-  const wantHash = $('#hashchk').checked;
 
   busy = true;
   results = [];
@@ -746,16 +1760,6 @@ async function start() {
   go.textContent = 'Memproses…';
   setBar(0);
   log(`--- ${o.mode === 'compress' ? 'kompres' : 'konversi'} dimulai (${items.length} file) ---`);
-
-  const records = [];
-  const rec = (it, status, keterangan, digest = '') => ({
-    waktu: new Date().toISOString().slice(0, 19),
-    file: it.file.name,
-    status,
-    ukuran_asal_byte: it.file.size,
-    keterangan,
-    sha256_input: digest,
-  });
 
   let done = 0, ok = 0, fail = 0;
   const total = items.length;
@@ -770,11 +1774,11 @@ async function start() {
           const canv = [];
           for (const it of imgs) canv.push(await imageToCanvas(it.file));
           addResult('gabungan.pdf', await canvasesToPdf(canv));
-          imgs.forEach((it) => { setStatus(it, 'Selesai', 'ok'); records.push(rec(it, 'OK', 'digabung ke gabungan.pdf')); });
+          imgs.forEach((it) => setStatus(it, 'Selesai', 'ok'));
           ok += imgs.length;
           log(`[gabungan] ${imgs.length} gambar jadi gabungan.pdf`);
         } catch (e) {
-          imgs.forEach((it) => { setStatus(it, 'Gagal', 'err'); records.push(rec(it, 'GAGAL', e.message)); });
+          imgs.forEach((it) => setStatus(it, 'Gagal', 'err'));
           fail += imgs.length;
           log('GAGAL gabung: ' + e.message);
         }
@@ -787,19 +1791,16 @@ async function start() {
       if (skip.has(it)) continue;
       setStatus(it, 'Proses…', 'run');
       $('#status').textContent = `Memproses ${it.file.name}…`;
-      const digest = wantHash ? await sha256(it.file) : '';
       try {
         const outs = await processItem(it, o);
         for (const x of outs) addResult(x.name, x.blob, x.note || '');
         setStatus(it, 'Selesai', 'ok');
         ok++;
         const ket = outs.map((x) => `${x.name} (${human(x.blob.size)})${x.note ? ' ' + x.note : ''}`).join(', ');
-        records.push(rec(it, 'OK', ket, digest));
         log(`[${it.file.name}] ${ket}`);
       } catch (e) {
         setStatus(it, 'Gagal', 'err');
         fail++;
-        records.push(rec(it, 'GAGAL', e.message, digest));
         log(`[${it.file.name}] GAGAL: ${e.message}`);
       }
       done++;
@@ -808,15 +1809,9 @@ async function start() {
   } finally {
     busy = false;
     go.disabled = false;
-    go.textContent = '▶  MULAI';
+    go.textContent = 'Mulai';
     setBar(1);
     $('#status').textContent = `Selesai: ${ok} berhasil, ${fail} gagal`;
-    if (records.length) {
-      const cols = ['waktu', 'file', 'status', 'ukuran_asal_byte', 'keterangan', 'sha256_input'];
-      const csv = '\ufeff' + [cols.join(','), ...records.map((r) => cols.map((c) => csvCell(r[c])).join(','))].join('\n');
-      addResult(`log_${Date.now()}.csv`, new Blob([csv], { type: 'text/csv;charset=utf-8' }), 'log');
-      log('Log CSV dibuat.');
-    }
     log('--- selesai ---');
     renderOutputs();
     toast(`Selesai: ${ok} berhasil${fail ? ', ' + fail + ' gagal' : ''}`);
@@ -1080,6 +2075,9 @@ async function updateEstimate() {
 // ============================ EVENT ============================
 const drop = $('#drop'), picker = $('#picker');
 drop.onclick = () => { if (!busy) picker.click(); };
+drop.onkeydown = (e) => {
+  if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (!busy) picker.click(); }
+};
 picker.onchange = () => { addFiles(picker.files); picker.value = ''; };
 ['dragenter', 'dragover'].forEach((ev) => drop.addEventListener(ev, (e) => { e.preventDefault(); drop.classList.add('over'); }));
 ['dragleave', 'drop'].forEach((ev) => drop.addEventListener(ev, (e) => { e.preventDefault(); drop.classList.remove('over'); }));
@@ -1175,6 +2173,31 @@ document.querySelectorAll('[data-act]').forEach((btn) => btn.onclick = () => {
     return pickFiles('image/*,.pdf').then((fs) => runTool('OCR', fs, (f) => ocrFile(f, lang)));
   }
 });
+
+// ============================ HALAMAN ============================
+function mountKuliah() {
+  const host = $('#kuliahHost');
+  if (host.shadowRoot) return;
+  const root = host.attachShadow({ mode: 'open' });
+  root.appendChild($('#kuliahTpl').content.cloneNode(true));
+  window.initKuliah(root);
+}
+
+function showPage(p) {
+  $('#pgKompres').hidden = p !== 'kompres';
+  $('#pgKuliah').hidden = p !== 'kuliah';
+  $('#goKompres').classList.toggle('on', p === 'kompres');
+  $('#goKuliah').classList.toggle('on', p === 'kuliah');
+  for (const [id, key] of [['#goKompres', 'kompres'], ['#goKuliah', 'kuliah']]) {
+    if (p === key) $(id).setAttribute('aria-current', 'page');
+    else $(id).removeAttribute('aria-current');
+  }
+  if (p === 'kuliah') mountKuliah();
+  window.scrollTo(0, 0);
+}
+
+$('#goKompres').onclick = () => showPage('kompres');
+$('#goKuliah').onclick = () => showPage('kuliah');
 
 // ============================ INIT ============================
 setMode('compress');
