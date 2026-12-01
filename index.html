@@ -83,6 +83,33 @@
   .stage:fullscreen{border-radius:0;padding:0;display:flex;align-items:center;justify-content:center}
   #pdfCanvas{max-width:100%;height:auto;background:#fff;box-shadow:0 2px 12px #0008}
   .stage:fullscreen #pdfCanvas{max-width:none;max-height:100vh;width:auto}
+  @media (max-width: 720px) {
+    header { padding: 12px 12px 6px; gap: 8px; }
+    header .sub { display: none; }
+    h1 { font-size: 22px; }
+    main { padding: 0 12px 24px; gap: 10px; grid-template-columns: 1fr; }
+    .col { display: contents; }
+    #secFile { order: 1; }
+    #secMode { order: 2; }
+    #secProg { order: 3; }
+    #secOut { order: 4; }
+    #secLog { order: 5; }
+    .card { padding: 12px; }
+    .card h3 { margin-bottom: 8px; }
+    .drop { padding: 12px; }
+    .drop b { font-size: 15px; }
+    .drop span { font-size: 12px; }
+    #list, #outs { max-height: 180px; margin-top: 8px; }
+    .panels { display: block; }
+    .panel { position: static; display: none; transform: none; opacity: 1; transition: none; }
+    .panel.on { display: block; }
+    label { margin: 8px 0 4px; }
+    .seg button { padding: 8px; }
+    .btn { padding: 8px 12px; }
+    #go { padding: 12px; margin-top: 10px; }
+    #log { height: 90px; }
+    .stage { min-height: 200px; }
+  }
   /* dialog alat */
   dialog{background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:16px;width:min(760px,94vw);padding:0;box-shadow:0 20px 60px #000a}
   dialog::backdrop{background:#0009}
@@ -119,7 +146,7 @@
 <main id="pgKompres">
 <div class="col">
   <!-- FILE -->
-  <section class="card">
+  <section class="card" id="secFile">
     <h3>File</h3>
     <div id="drop" class="drop" role="button" tabindex="0">
       <b>Pilih atau seret file ke sini</b>
@@ -133,7 +160,7 @@
   </section>
 
   <!-- HASIL -->
-  <section class="card">
+  <section class="card" id="secOut">
     <h3>Hasil</h3>
     <div id="outs"><div class="empty">Belum ada hasil.</div></div>
     <div id="zipWrap" style="display:none;margin-top:10px">
@@ -143,7 +170,7 @@
 </div>
 <div class="col">
   <!-- MODE & OPSI -->
-  <section class="card">
+  <section class="card" id="secMode">
     <h3>Mode</h3>
     <div class="seg">
       <button id="mKompres" class="on">Kompres</button>
@@ -195,14 +222,14 @@
   </section>
 
   <!-- PROGRES -->
-  <section class="card">
+  <section class="card" id="secProg">
     <h3>Progres</h3>
     <div class="bar"><i id="bar"></i></div>
     <div id="status">Siap.</div>
   </section>
 
   <!-- LOG -->
-  <section class="card">
+  <section class="card" id="secLog">
     <h3>Log</h3>
     <div id="log"></div>
   </section>
@@ -284,7 +311,6 @@
     <div id="editBar" class="docbar" hidden>
       <button class="btn ghost" id="edRotate">Putar halaman</button>
       <button class="btn ghost" id="edDelete">Hapus halaman</button>
-      <button class="btn ghost" id="edText">Tambah teks (klik halaman)</button>
       <button class="btn" id="edSave">Unduh PDF hasil edit</button>
     </div>
   </div>
@@ -1406,9 +1432,8 @@ const AUD = ['.mp3', '.wav', '.m4a', '.aac', '.ogg', '.flac', '.wma'];
 const DES = ['.ai', '.psd', '.cdr'];
 const WEB_OUT = {
   image: ['JPG', 'PNG', 'WEBP', 'PDF'],
-  pdf: ['PNG', 'JPG', 'WEBP', 'TXT', 'DOCX', 'PPTX'],
+  pdf: ['PNG', 'JPG', 'WEBP', 'TXT', 'DOCX'],
   office: ['PDF', 'TXT', 'CSV', 'XLSX'],
-  web: ['PDF', 'PNG', 'JPG', 'WEBP'],
   design: ['PDF', 'PNG', 'JPG', 'WEBP'],
   video: ['MP4', 'MP3', 'WAV', 'M4A'],
   audio: ['MP3', 'WAV', 'M4A'],
@@ -1421,20 +1446,18 @@ const MEDIA = {
   M4A: ['-vn', '-c:a', 'aac', '-b:a', '160k'],
 };
 const MIME = { JPG: 'image/jpeg', PNG: 'image/png', WEBP: 'image/webp' };
-const CAT_COLOR = { image: '#7c5cff', pdf: '#e5484d', design: '#d6336c', office: '#2f7dd1', web: '#0ea5a4', video: '#f76b15', audio: '#12a594', other: '#8e8e93' };
+const CAT_COLOR = { image: '#7c5cff', pdf: '#e5484d', design: '#d6336c', office: '#2f7dd1', video: '#f76b15', audio: '#12a594', other: '#8e8e93' };
 const FF_ESM = 'https://cdn.jsdelivr.net/npm/@ffmpeg/ffmpeg@0.12.10/+esm';
 const UTIL_ESM = 'https://cdn.jsdelivr.net/npm/@ffmpeg/util@0.12.1/+esm';
 const CORE = 'https://cdn.jsdelivr.net/npm/@ffmpeg/core@0.12.6/dist/esm';
 const TESS_JS = 'https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js';
 const XLSX_URL = 'https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js';
 const MAMMOTH_URL = 'https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js';
-const PPTX_URL = 'https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js';
 // Format yang bisa dibaca browser per jenis file. DOC dan PPT lama (biner) tidak didukung.
 const OFFICE_TARGETS = { '.docx': ['PDF', 'TXT'], '.pptx': ['PDF', 'TXT'], '.xlsx': ['CSV', 'XLSX'], '.xls': ['CSV', 'XLSX'], '.ods': ['CSV', 'XLSX'], '.csv': ['XLSX'] };
 const LEGACY_OFFICE = { '.doc': 'docx', '.ppt': 'pptx' };
 const OFFICE_EXT = [...Object.keys(OFFICE_TARGETS), ...Object.keys(LEGACY_OFFICE)];
 const DOC_NOTE = 'Konversi dokumen di web hanya mengambil teks. Gambar, tabel kompleks, dan tata letak tidak ikut.';
-const HTML2CANVAS_URL = 'https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js';
 
 // ============================ STATE ============================
 let items = [];     // { file, cat, label, cls, el }
@@ -1455,7 +1478,6 @@ function category(name) {
   if (IMG.includes(e)) return 'image';
   if (e === '.pdf') return 'pdf';
   if (OFFICE_EXT.includes(e)) return 'office';
-  if (e === '.html' || e === '.htm') return 'web';
   if (DES.includes(e)) return 'design';
   if (VID.includes(e)) return 'video';
   if (AUD.includes(e)) return 'audio';
@@ -1935,15 +1957,7 @@ async function pdfToOffice(file, fmt, base) {
     }
     return [{ name: `${base}.docx`, blob: await buildDocx(paras.filter((p, i) => p || (i > 0 && paras[i - 1]))) }];
   }
-  await loadScript(PPTX_URL);
-  const pptx = new window.PptxGenJS();
-  for (let n = 1; n <= doc.numPages; n++) {
-    const canvas = await pageCanvas(await doc.getPage(n), 150);
-    const slide = pptx.addSlide();
-    slide.addImage({ data: canvas.toDataURL('image/jpeg', 0.9), x: 0, y: 0, w: 10, h: 5.625,
-      sizing: { type: 'contain', w: 10, h: 5.625 } });
-  }
-  return [{ name: `${base}.pptx`, blob: await pptx.write({ outputType: 'blob' }) }];
+  throw new Error('PDF ke PPTX tidak tersedia di web');
 }
 
 async function convertOffice(file, o, base) {
@@ -2028,15 +2042,9 @@ async function processItem(it, o) {
     const r = await fitCanvas(c, o.target, o.fmt, o.quality);
     return [{ name: `${base}_konv.${extOf(o.fmt)}`, blob: r.blob, note: r.note }];
   }
-  if (cat === 'pdf' && (o.fmt === 'DOCX' || o.fmt === 'PPTX')) return pdfToOffice(file, o.fmt, base);
+  if (cat === 'pdf' && o.fmt === 'DOCX') return pdfToOffice(file, o.fmt, base);
   if (cat === 'pdf') return convertPdf(file, o, base);
   if (cat === 'office') return convertOffice(file, o, base);
-  if (cat === 'web') {
-    const c = await htmlToCanvas(file);
-    if (o.fmt === 'PDF') return [{ name: `${base}.pdf`, blob: await canvasesToPdf([c]) }];
-    const r = await fitCanvas(c, o.target, o.fmt, o.quality);
-    return [{ name: `${base}.${extOf(o.fmt)}`, blob: r.blob, note: r.note }];
-  }
   if (cat === 'design') return convertDesign(file, o, base);
   const b = await ffRun(file, MEDIA[o.fmt], 'out.' + extOf(o.fmt).toLowerCase());
   return [{ name: `${base}_konv.${extOf(o.fmt)}`, blob: b }];
@@ -2364,7 +2372,7 @@ async function updateEstimate() {
   }
 
   if (others && imgs.length) text += `\n${others} file lain tidak ikut diestimasi.`;
-  const docs = items.some((i) => i.cat === 'office' || i.cat === 'pdf' || i.cat === 'web');
+  const docs = items.some((i) => i.cat === 'office' || i.cat === 'pdf');
   el.textContent = docs ? text + '\n' + DOC_NOTE : text;
 }
 
@@ -2498,33 +2506,13 @@ $('#goKompres').onclick = () => showPage('kompres');
 $('#goKuliah').onclick = () => showPage('kuliah');
 $('#goDocs').onclick = () => showPage('docs');
 
-// ============================ HTML KE PDF / GAMBAR ============================
-// Iframe tanpa allow-scripts: script di file tidak dijalankan. Hanya HTML dan CSS statis yang dirender.
-async function htmlToCanvas(file) {
-  await loadScript(HTML2CANVAS_URL);
-  const frame = document.createElement('iframe');
-  frame.setAttribute('sandbox', 'allow-same-origin');
-  frame.style.cssText = 'position:fixed;left:-10000px;top:0;width:1000px;height:800px;border:0;background:#fff';
-  const loaded = new Promise((res) => { frame.onload = res; });
-  document.body.appendChild(frame);
-  try {
-    frame.srcdoc = await file.text();
-    await loaded;
-    const body = frame.contentDocument.body;
-    frame.style.height = Math.max(800, frame.contentDocument.documentElement.scrollHeight) + 'px';
-    return await window.html2canvas(body, { scale: 1.5, backgroundColor: '#ffffff', windowWidth: 1000, useCORS: true });
-  } finally {
-    frame.remove();
-  }
-}
-
 // ============================ HALAMAN DOKUMEN (BACA, PRESENTASI, EDIT PDF) ============================
 const docEls = {
   file: $('#docFile'), prev: $('#pgPrev'), next: $('#pgNext'), info: $('#pgInfo'),
   zoom: $('#docZoom'), canvas: $('#pdfCanvas'), stage: $('#docStage'), editBar: $('#editBar'),
-  rotate: $('#edRotate'), del: $('#edDelete'), text: $('#edText'), save: $('#edSave'),
+  rotate: $('#edRotate'), del: $('#edDelete'), save: $('#edSave'),
 };
-const docState = { bytes: null, name: '', pdf: null, page: 1, mode: 'read', addingText: false, renderId: 0, renderScale: 1 };
+const docState = { bytes: null, name: '', pdf: null, page: 1, mode: 'read', renderId: 0 };
 
 async function docReload() {
   docState.pdf = await pdfjsLib.getDocument({ data: docState.bytes.slice() }).promise;
@@ -2544,7 +2532,6 @@ async function docRender() {
   if (id !== docState.renderId) return;
   docEls.canvas.width = Math.floor(vp.width);
   docEls.canvas.height = Math.floor(vp.height);
-  docState.renderScale = scale;
   await page.render({ canvasContext: docEls.canvas.getContext('2d'), viewport: vp }).promise;
   docEls.info.textContent = `Halaman ${docState.page} / ${docState.pdf.numPages}`;
 }
@@ -2567,10 +2554,8 @@ async function docEdit(fn) {
 
 function setDocMode(m) {
   docState.mode = m;
-  docState.addingText = false;
   document.querySelectorAll('#docMode button').forEach((b) => b.classList.toggle('on', b.dataset.dm === m));
   docEls.editBar.hidden = m !== 'edit';
-  docEls.text.textContent = 'Tambah teks (klik halaman)';
   if (m === 'present') {
     docEls.stage.requestFullscreen?.().catch(() => {});
   } else if (document.fullscreenElement) {
@@ -2601,30 +2586,6 @@ docEls.del.onclick = () => {
   if (!docState.pdf || docState.pdf.numPages < 2) return toast('PDF harus punya minimal 2 halaman.');
   if (!confirm(`Hapus halaman ${docState.page}?`)) return;
   docEdit((d) => d.removePage(docState.page - 1));
-};
-
-docEls.text.onclick = () => {
-  docState.addingText = !docState.addingText;
-  docEls.text.textContent = docState.addingText ? 'Batal (klik halaman untuk menaruh teks)' : 'Tambah teks (klik halaman)';
-};
-
-docEls.canvas.onclick = async (e) => {
-  if (!docState.addingText) return;
-  const txt = prompt('Teks yang ditambahkan:');
-  docState.addingText = false;
-  docEls.text.textContent = 'Tambah teks (klik halaman)';
-  if (!txt) return;
-  const r = docEls.canvas.getBoundingClientRect();
-  const xPx = (e.clientX - r.left) * (docEls.canvas.width / r.width);
-  const yPx = (e.clientY - r.top) * (docEls.canvas.height / r.height);
-  const s = docState.renderScale;
-  // koordinat PDF: titik asal di kiri bawah; halaman yang diputar bisa sedikit meleset
-  const pageH = docEls.canvas.height / s;
-  docEdit(async (d) => {
-    const font = await d.embedFont(PDFLib.StandardFonts.Helvetica);
-    d.getPage(docState.page - 1).drawText(txt.replace(/[^\x20-\x7E\xA0-\xFF]/g, '?'),
-      { x: xPx / s, y: pageH - yPx / s, size: 14, font, color: PDFLib.rgb(0, 0, 0.6) });
-  });
 };
 
 docEls.save.onclick = () => {
