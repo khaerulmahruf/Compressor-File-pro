@@ -4,17 +4,22 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Kompresor Pro — Web</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700&display=swap" rel="stylesheet" />
 <style>
-  :root{--bg:#17181c;--card:#23242a;--card2:#2c2e36;--line:#3a3d48;--text:#ececf1;--muted:#9698a6;
-        --blue:#3b8ed0;--blueH:#2f78b3;--green:#2fa572;--greenH:#248a5f;--violet:#7c5cff;--violetH:#6247e0;--red:#e5484d}
+  :root{--bg:#070b16;--card:#111a30;--card2:#18233f;--line:#25335a;--text:#e6edff;--muted:#8d9bc2;
+        --blue:#38bdf8;--blueH:#0ea5e9;--green:#34d399;--greenH:#10b981;--violet:#a78bfa;--violetH:#8b5cf6;--red:#f87171}
   *{box-sizing:border-box}
   [hidden]{display:none !important}
   .btn.ghost.on{border-color:var(--blue);color:var(--blue)}
   body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,sans-serif;color:var(--text);min-height:100vh;padding-bottom:40px;
-       background:var(--bg)}
+       background-color:var(--bg);
+       background-image:radial-gradient(1px 1px at 12% 22%,#fff,transparent),radial-gradient(1px 1px at 78% 16%,#fff,transparent),radial-gradient(1.5px 1.5px at 40% 70%,#cfe8ff,transparent),radial-gradient(1px 1px at 88% 84%,#fff,transparent),radial-gradient(1px 1px at 22% 92%,#fff,transparent);
+       background-attachment:fixed}
   header{max-width:1280px;margin:0 auto;padding:18px 20px 12px;display:flex;align-items:center;gap:12px 14px;flex-wrap:wrap}
   header .grow{flex:1}
-  h1{margin:0;font-size:28px;letter-spacing:.3px}
+  h1{margin:0;font-size:26px;letter-spacing:1px;font-family:Orbitron,"Segoe UI",system-ui,sans-serif;font-weight:700}
   .sub{color:var(--muted);font-size:14px}
   main{max-width:1280px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:16px;align-items:start}
   .col{display:grid;gap:16px;min-width:0}
@@ -23,7 +28,7 @@
   .card h3{margin:0 0 10px;font-size:13px;color:var(--muted);font-weight:600;letter-spacing:.5px;text-transform:uppercase}
 
   .drop{border:2px dashed var(--line);border-radius:14px;padding:26px 16px;text-align:center;cursor:pointer;background:var(--card2);transition:all .25s ease}
-  .drop:hover,.drop.over{border-color:var(--blue);background:#243149;transform:translateY(-2px)}
+  .drop:hover,.drop.over{border-color:var(--blue);background:#18233f;transform:translateY(-2px)}
   .drop b{display:block;font-size:17px;margin-bottom:4px}
   .drop span{color:var(--muted);font-size:13px}
 
@@ -76,10 +81,10 @@
   .out .name b{font-size:14px}
   a.dl{color:#fff;background:var(--green);text-decoration:none;padding:7px 12px;border-radius:9px;font-size:13px;font-weight:600;white-space:nowrap}
   a.dl:hover{background:var(--greenH)}
-  #log{background:#111216;border-radius:12px;padding:12px;height:150px;overflow:auto;font:12px Consolas,monospace;color:#b8bcc8;white-space:pre-wrap}
+  #log{background:#070b16;border-radius:12px;padding:12px;height:150px;overflow:auto;font:12px Consolas,monospace;color:#b8bcc8;white-space:pre-wrap}
 
   .docbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
-  .stage{background:#111216;border-radius:10px;padding:12px;overflow:auto;text-align:center;min-height:320px}
+  .stage{background:#070b16;border-radius:10px;padding:12px;overflow:auto;text-align:center;min-height:320px}
   .stage:fullscreen{border-radius:0;padding:0;display:flex;align-items:center;justify-content:center}
   #pdfCanvas{max-width:100%;height:auto;background:#fff;box-shadow:0 2px 12px #0008}
   .stage:fullscreen #pdfCanvas{max-width:none;max-height:100vh;width:auto}
@@ -337,12 +342,12 @@
 
 <template id="kuliahTpl">
 <style>
-  :host { display: block; --bg: #17181c; --card: #23242a; --text: #ececf1; --muted: #9698a6;
-    --card2: #2c2e36; --border: #3a3d48; --accent: #3b8ed0; --accent-soft: #1e3a5c; --danger: #e5484d; }
+  :host { display: block; --bg: #070b16; --card: #111a30; --text: #e6edff; --muted: #8d9bc2;
+    --card2: #18233f; --border: #25335a; --accent: #38bdf8; --accent-soft: #12314a; --danger: #f87171; }
   :host { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.55; min-height: 100vh; }
   * { box-sizing: border-box; }
   header { background: var(--card); border-bottom: 1px solid var(--border); padding: 14px 20px; }
-  header h1 { margin: 0; font-size: 1.3rem; }
+  header h1 { margin: 0; font-size: 1.3rem; font-family: Orbitron, system-ui, sans-serif; letter-spacing: 1px; }
   header p { margin: 2px 0 0; color: var(--muted); font-size: .9rem; }
   .wrap { max-width: 1280px; margin: 0 auto; padding: 0 20px 40px; }
   nav { display: flex; gap: 4px; margin-top: 14px; border-bottom: 1px solid var(--border); flex-wrap: wrap; }
