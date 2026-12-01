@@ -100,9 +100,11 @@
     .drop b { font-size: 15px; }
     .drop span { font-size: 12px; }
     #list, #outs { max-height: 180px; margin-top: 8px; }
-    .panels { display: block; }
+    .panels { display: block; height: auto; min-height: 0; overflow: visible; }
     .panel { position: static; display: none; transform: none; opacity: 1; transition: none; }
     .panel.on { display: block; }
+    .panel:not(.on) { display: none !important; }
+    #secMode #go { margin-top: 8px; }
     label { margin: 8px 0 4px; }
     .seg button { padding: 8px; }
     .btn { padding: 8px 12px; }
