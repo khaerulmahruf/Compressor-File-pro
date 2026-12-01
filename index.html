@@ -110,6 +110,24 @@
     #log { height: 90px; }
     .stage { min-height: 200px; }
   }
+  details summary { cursor: pointer; list-style: none; font-size: 13px; font-weight: 600; color: var(--muted); letter-spacing: .5px; text-transform: uppercase; }
+  details summary::-webkit-details-marker { display: none; }
+  @media (max-width: 720px) {
+    header { display: grid; grid-template-columns: 1fr auto; gap: 8px; align-items: center; }
+    header h1 { font-size: 20px; grid-column: 1 / -1; }
+    header nav.pagenav { display: flex; gap: 6px; }
+    header .pagenav .btn, #openTools { padding: 6px 10px; font-size: 13px; }
+    #openTools { justify-self: end; }
+    .drop span { display: none; }
+    #secFile .empty { padding: 6px 0; }
+    #secFile .btns, #secFile > div:last-child { margin-top: 4px; }
+    #secProg { padding: 10px 12px; }
+    #secProg h3, #secOut h3 { display: none; }
+    #status { font-size: 13px; }
+    #secOut { padding: 10px 12px; }
+    #secOut .empty { padding: 10px 0; }
+    details.card { padding: 10px 12px; }
+  }
   /* dialog alat */
   dialog{background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:16px;width:min(760px,94vw);padding:0;box-shadow:0 20px 60px #000a}
   dialog::backdrop{background:#0009}
@@ -191,7 +209,7 @@
           <input type="number" id="target" min="1" step="any" value="2" style="max-width:140px" />
           <select id="unit" style="max-width:110px"><option>KB</option><option selected>MB</option></select>
         </div>
-        <div class="hint">Kosongkan target untuk kompres maksimal. PDF dan desain diubah menjadi gambar per halaman, sehingga teks tidak bisa diseleksi lagi.</div>
+        <div class="hint">Kosongkan target untuk kompres maksimal.</div>
       </div>
 
       <div class="panel" id="pKonv">
@@ -229,10 +247,10 @@
   </section>
 
   <!-- LOG -->
-  <section class="card" id="secLog">
-    <h3>Log</h3>
+  <details class="card" id="secLog">
+    <summary>Log</summary>
     <div id="log"></div>
-  </section>
+  </details>
 </div>
 </main>
 
