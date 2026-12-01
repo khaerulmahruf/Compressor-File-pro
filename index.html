@@ -200,14 +200,6 @@
     </div>
     <div class="panels">
       <div class="panel on" id="pKompres">
-        <label>Preset tujuan</label>
-        <select id="preset">
-          <option value="">Manual</option>
-          <option value="16|MB">WhatsApp (16 MB)</option>
-          <option value="25|MB">Email / Gmail (25 MB)</option>
-          <option value="10|MB">Discord gratis (10 MB)</option>
-          <option value="8|MB">Instagram foto (8 MB)</option>
-        </select>
         <label>Target ukuran per file</label>
         <div class="f">
           <input type="number" id="target" min="1" step="any" value="2" style="max-width:140px" />
@@ -333,6 +325,9 @@
     <div id="editBar" class="docbar" hidden>
       <button class="btn ghost" id="edRotate">Putar halaman</button>
       <button class="btn ghost" id="edDelete">Hapus halaman</button>
+      <button class="btn ghost" id="edSign">Tanda tangan</button>
+      <button class="btn ghost" id="edPageNo">Nomor halaman</button>
+      <input type="file" id="sigFile" accept="image/png,image/jpeg" hidden />
       <button class="btn" id="edSave">Unduh PDF hasil edit</button>
     </div>
   </div>
@@ -2418,12 +2413,6 @@ $('#quality').oninput = (e) => { $('#qv').textContent = e.target.value; schedule
   $(s).addEventListener('input', scheduleEstimate);
   $(s).addEventListener('change', scheduleEstimate);
 });
-$('#preset').onchange = (e) => {
-  if (!e.target.value) return;
-  const [v, u] = e.target.value.split('|');
-  $('#target').value = v;
-  $('#unit').value = u;
-};
 $('#clear').onclick = () => { if (!busy) { items = []; renderList(); } };
 $('#go').onclick = start;
 $('#zipAll').onclick = async () => {
@@ -2540,7 +2529,7 @@ const docEls = {
   zoom: $('#docZoom'), canvas: $('#pdfCanvas'), stage: $('#docStage'), editBar: $('#editBar'),
   rotate: $('#edRotate'), del: $('#edDelete'), save: $('#edSave'),
 };
-const docState = { bytes: null, name: '', pdf: null, page: 1, mode: 'read', renderId: 0 };
+const docState = { bytes: null, name: '', pdf: null, page: 1, mode: 'read', renderId: 0, placing: null };
 
 async function docReload() {
   docState.pdf = await pdfjsLib.getDocument({ data: docState.bytes.slice() }).promise;
@@ -2582,6 +2571,7 @@ async function docEdit(fn) {
 
 function setDocMode(m) {
   docState.mode = m;
+  docState.placing = null;
   document.querySelectorAll('#docMode button').forEach((b) => b.classList.toggle('on', b.dataset.dm === m));
   docEls.editBar.hidden = m !== 'edit';
   if (m === 'present') {
@@ -2614,6 +2604,52 @@ docEls.del.onclick = () => {
   if (!docState.pdf || docState.pdf.numPages < 2) return toast('PDF harus punya minimal 2 halaman.');
   if (!confirm(`Hapus halaman ${docState.page}?`)) return;
   docEdit((d) => d.removePage(docState.page - 1));
+};
+
+// Tanda tangan: pilih gambar, lalu klik halaman untuk menaruhnya (sudut kiri atas di titik klik)
+const sigFile = $('#sigFile');
+$('#edSign').onclick = () => sigFile.click();
+sigFile.onchange = async (e) => {
+  const f = e.target.files[0];
+  e.target.value = '';
+  if (!f || !docState.pdf) return;
+  docState.placing = { bytes: new Uint8Array(await f.arrayBuffer()), type: f.type };
+  toast('Klik di halaman untuk menaruh tanda tangan.');
+};
+
+docEls.canvas.onclick = async (e) => {
+  if (!docState.placing) return;
+  const page = await docState.pdf.getPage(docState.page);
+  const { bytes, type } = docState.placing;
+  docState.placing = null;
+  if (page.rotate % 360 !== 0) return toast('Halaman yang diputar belum didukung. Kembalikan ke 0° dulu.');
+  const vp = page.getViewport({ scale: 1 });
+  const s = docEls.canvas.width / vp.width;
+  const r = docEls.canvas.getBoundingClientRect();
+  const xPt = (e.clientX - r.left) * (docEls.canvas.width / r.width) / s;
+  const yPt = vp.height - (e.clientY - r.top) * (docEls.canvas.height / r.height) / s;
+  docEdit(async (d) => {
+    const img = type === 'image/png' ? await d.embedPng(bytes) : await d.embedJpg(bytes);
+    const w = 140, h = (w * img.height) / img.width;
+    d.getPage(docState.page - 1).drawImage(img, { x: xPt, y: yPt - h, width: w, height: h });
+  });
+  toast('Tanda tangan ditambahkan.');
+};
+
+// Nomor halaman di tengah bawah setiap halaman (halaman yang diputar dilewati)
+$('#edPageNo').onclick = async () => {
+  if (!docState.pdf) return;
+  let skipped = 0;
+  await docEdit(async (d) => {
+    const font = await d.embedFont(PDFLib.StandardFonts.Helvetica);
+    d.getPages().forEach((p, i) => {
+      if (p.getRotation().angle !== 0) { skipped++; return; }
+      const label = String(i + 1);
+      const tw = font.widthOfTextAtSize(label, 10);
+      p.drawText(label, { x: p.getSize().width / 2 - tw / 2, y: 20, size: 10, font, color: PDFLib.rgb(0.3, 0.3, 0.3) });
+    });
+  });
+  toast(skipped ? `Nomor ditambahkan. ${skipped} halaman yang diputar dilewati.` : 'Nomor halaman ditambahkan.');
 };
 
 docEls.save.onclick = () => {
