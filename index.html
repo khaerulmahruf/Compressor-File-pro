@@ -113,11 +113,10 @@
   details summary { cursor: pointer; list-style: none; font-size: 13px; font-weight: 600; color: var(--muted); letter-spacing: .5px; text-transform: uppercase; }
   details summary::-webkit-details-marker { display: none; }
   @media (max-width: 720px) {
-    header { display: grid; grid-template-columns: 1fr auto; gap: 8px; align-items: center; }
+    header { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; align-items: center; }
     header h1 { font-size: 20px; grid-column: 1 / -1; }
-    header nav.pagenav { display: flex; gap: 6px; }
-    header .pagenav .btn, #openTools { padding: 6px 10px; font-size: 13px; }
-    #openTools { justify-self: end; }
+    header nav.pagenav { display: contents; }
+    header .btn { padding: 8px 4px; font-size: 12px; white-space: nowrap; text-align: center; }
     .drop span { display: none; }
     #secFile .empty { padding: 6px 0; }
     #secFile .btns, #secFile > div:last-child { margin-top: 4px; }
