@@ -110,13 +110,17 @@
     #log { height: 90px; }
     .stage { min-height: 200px; }
   }
+  .menu-btn { display: none; }
   details summary { cursor: pointer; list-style: none; font-size: 13px; font-weight: 600; color: var(--muted); letter-spacing: .5px; text-transform: uppercase; }
   details summary::-webkit-details-marker { display: none; }
   @media (max-width: 720px) {
-    header { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; align-items: center; }
-    header h1 { font-size: 20px; grid-column: 1 / -1; }
-    header nav.pagenav { display: contents; }
-    header .btn { padding: 8px 4px; font-size: 12px; white-space: nowrap; text-align: center; }
+    header { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    header h1 { font-size: 20px; flex: 1; }
+    .menu-btn { display: inline-block; }
+    header nav.pagenav, header #openTools { display: none; width: 100%; }
+    header.open nav.pagenav { display: grid; grid-template-columns: 1fr; gap: 6px; }
+    header.open #openTools { display: block; }
+    header .btn { padding: 10px 12px; font-size: 14px; }
     .drop span { display: none; }
     #secFile .empty { padding: 6px 0; }
     #secFile .btns, #secFile > div:last-child { margin-top: 4px; }
@@ -150,9 +154,10 @@
 
 <header>
   <h1>Kompresor Pro</h1>
+  <button class="btn ghost menu-btn" id="menuBtn" aria-expanded="false" aria-controls="siteMenu">Menu</button>
   <span class="sub">kompres • konversi • alat — berjalan sepenuhnya di browser</span>
   <span class="grow"></span>
-  <nav class="pagenav" aria-label="Halaman">
+  <nav class="pagenav" id="siteMenu" aria-label="Halaman">
     <button class="btn ghost on" id="goKompres" aria-current="page">Kompresor</button>
     <button class="btn ghost" id="goKuliah">Alat kuliah</button>
     <button class="btn ghost" id="goDocs">Dokumen</button>
@@ -2516,12 +2521,18 @@ function showPage(p) {
     else $(id).removeAttribute('aria-current');
   }
   if (p === 'kuliah') mountKuliah();
+  document.querySelector('header').classList.remove('open');
+  $('#menuBtn').setAttribute('aria-expanded', 'false');
   window.scrollTo(0, 0);
 }
 
 $('#goKompres').onclick = () => showPage('kompres');
 $('#goKuliah').onclick = () => showPage('kuliah');
 $('#goDocs').onclick = () => showPage('docs');
+$('#menuBtn').onclick = () => {
+  const open = document.querySelector('header').classList.toggle('open');
+  $('#menuBtn').setAttribute('aria-expanded', String(open));
+};
 
 // ============================ HALAMAN DOKUMEN (BACA, PRESENTASI, EDIT PDF) ============================
 const docEls = {
